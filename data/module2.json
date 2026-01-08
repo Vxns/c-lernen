@@ -1,0 +1,130 @@
+{
+  "id": "module2",
+  "title": "Objekte und Klassen",
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Programmierparadigmen & Motivation OOP",
+      "summary": "C unterstützt strukturiertes Programmieren; C++ unterstützt zusätzlich OOP zur besseren Wartbarkeit und Wiederverwendbarkeit.",
+      "points": [
+        "Strukturiert: Problem zerlegen → Prozeduren/Algorithmen; Datenorganisation folgt Prozeduren.",
+        "OOP: Modellierung von Objekten (Daten + Verhalten) → bessere Abbildung der Realität.",
+        "Ziele: Fehlersicherheit/Qualität, Wartbarkeit, Wiederverwendbarkeit/Erweiterbarkeit."
+      ],
+      "miniCheck": [
+        "Warum führt Software-Wartung in großen Projekten oft zu hohen Kosten?",
+        "Nennen Sie zwei Ziele, die mit OOP besser erreichbar sind als mit rein prozeduraler Entwicklung."
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Objekte, Klassen, UML (Grundidee)",
+      "summary": "Objekt = Instanz mit Zustand und Identität; Klasse = Schablone (Attribute + Methoden). UML stellt Klassen/Objekte standardisiert dar.",
+      "points": [
+        "Objekt verbindet Attribute (Daten) und Methoden (Funktionen).",
+        "Klasse spezifiziert Gemeinsamkeiten einer Objektmenge; Methoden werden einmal gespeichert (klassweit).",
+        "UML-Klasse: Name / Attribute / Methoden; Sichtbarkeit: + public, - private, # protected."
+      ],
+      "miniCheck": [
+        "Warum werden Methoden nicht pro Objekt gespeichert?",
+        "Was bedeutet die UML-Sichtbarkeit '-' vor einem Attribut?"
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Kapselung & Zugriffsattribute (public/private/protected)",
+      "summary": "Kapselung schützt Objektzustand. Zugriff wird über public/private/protected gesteuert; public bildet die Schnittstelle.",
+      "points": [
+        "private: Zugriff nur innerhalb der Klasse (oder über friends).",
+        "public: von außen nutzbare Schnittstelle (Getter/Setter/Operationen).",
+        "protected: wie private, zusätzlich Zugriff in abgeleiteten Klassen."
+      ],
+      "miniCheck": [
+        "Warum ist es meist ungünstig, Attribute public zu machen?",
+        "Wann ist protected sinnvoll?"
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "this, static und friend",
+      "summary": "this ist die Selbstreferenz eines Objekts. static Elemente gehören zur Klasse. friend kann kontrolliert Kapselung aufbrechen.",
+      "points": [
+        "this: Zeiger auf die aktuelle Instanz; erlaubt u.a. Method-Chaining (return *this).",
+        "static Attribute existieren genau einmal; static Methoden können ohne Objekt aufgerufen werden.",
+        "friend-Funktionen dürfen private Daten lesen (nicht symmetrisch/transitiv)."
+      ],
+      "miniCheck": [
+        "Warum dürfen static Methoden nicht auf normale Objektattribute zugreifen?",
+        "Welche Risiken hat friend und wann kann es sinnvoll sein?"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "HA2.1",
+      "title": "PKW-Objekte: Klasse CPkw testen",
+      "topic": "Objekte/Klassen",
+      "difficulty": "leicht",
+      "statement": "Implementiere eine Klasse CPkw, mit der man ein Fahrzeug-Objekt beeinflussen kann: laden(float energie), fahren(float strecke) und ausgabe(). Erzeuge zwei Fahrzeuge und simuliere Fahrten und Ladevorgänge. Ziel: Objektzustand (Tachostand/Energie) nur über Methoden ändern (Kapselung).",
+      "expectedIO": "Keine Eingabe. Ausgabe (genau 4 Zeilen):\nA: km=100.0 energy=14.0\nB: km=50.0 energy=17.0\nA: km=120.0 energy=11.6\nB: km=80.0 energy=12.2",
+      "starterCode": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nclass CPkw {\nprivate:\n    float km;\n    float energy; // z.B. Batterie/Tank (beliebige Einheit)\npublic:\n// TODO START\n// TODO: Konstruktor (Initialwerte)\n// TODO: laden(float e): energy += e;\n// TODO: fahren(float strecke): km += strecke; energy -= 0.06f * strecke;\n// TODO: ausgabe(char name): \"A: km=... energy=...\"\n// TODO ENDE\n};\n\nint main()\n{\n    cout << fixed << setprecision(1);\n\n    CPkw a; // Start: km=0, energy=20\n    CPkw b; // Start: km=0, energy=20\n\n// TODO START\n// TODO: Simulation:\n// TODO ENDE\n    // a.fahren(100); b.fahren(50);\n    // a.ausgabe('A'); b.ausgabe('B');\n    // a.laden(5); b.laden(2);\n    // a.fahren(20); b.fahren(30);\n    // a.ausgabe('A'); b.ausgabe('B');\n\n    return 0;\n}",
+      "hints": [
+        "Attribute private halten (Kapselung). Ausgabe über Methode ausgabe().",
+        "Für Tests verwenden wir Verbrauch: energy -= 0.06 * strecke.",
+        "Nutze setprecision(1) und genau das Format: \"A: km=... energy=...\"."
+      ],
+      "solution": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nclass CPkw {\nprivate:\n    float km;\n    float energy;\npublic:\n    CPkw(float km0 = 0.0f, float e0 = 20.0f) : km(km0), energy(e0)\n{}\n\n    void laden(float e)\n{ energy += e; }\n\n    void fahren(float strecke)\n{\n        km += strecke;\n        energy -= 0.06f * strecke;\n    }\n\n    void ausgabe(char name) const {\n        cout << name << \": km=\" << km << \" energy=\" << energy << \"\\n\";\n    }\n};\n\nint main()\n{\n    cout << fixed << setprecision(1);\n\n    CPkw a;\n    CPkw b;\n\n    a.fahren(100);\n    b.fahren(50);\n\n    a.ausgabe('A');\n    b.ausgabe('B');\n\n    a.laden(5);\n    b.laden(2);\n\n    a.fahren(20);\n    b.fahren(30);\n\n    a.ausgabe('A');\n    b.ausgabe('B');\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "Simulation",
+          "stdin": "",
+          "expectedStdout": "A: km=100.0 energy=14.0\nB: km=50.0 energy=17.0\nA: km=120.0 energy=11.6\nB: km=80.0 energy=12.2"
+        }
+      ]
+    },
+    {
+      "id": "HA2.2",
+      "title": "Konto-Klasse: CKonto entwerfen",
+      "topic": "Klassenentwurf",
+      "difficulty": "mittel",
+      "statement": "Entwirf eine Klasse CKonto mit Kontonummer und Kontostand. Implementiere Methoden: einrichten(kontonr, start), einzahlen(betrag), auszahlen(betrag) (nur wenn genug Guthaben), kontostand() und ausgabe(). Schreibe ein kurzes main(), das Ein-/Auszahlungen testet.",
+      "expectedIO": "Keine Eingabe. Ausgabe (genau 5 Zeilen):\nKonto 123: 100.00\nEinzahlen 50.00 -> 150.00\nAuszahlen 30.00 -> 120.00\nAuszahlen 200.00 -> abgelehnt\nKonto 123: 120.00",
+      "starterCode": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nclass CKonto {\nprivate:\n    int kontonr;\n    double stand;\npublic:\n// TODO START\n// TODO: einrichten, einzahlen, auszahlen, kontostand, ausgabe\n// TODO ENDE\n};\n\nint main()\n{\n    cout << fixed << setprecision(2);\n\n    CKonto k;\n// TODO START\n// TODO: Konto 123 mit Start 100 einrichten\n// TODO: Ausgabe Start\n// TODO: Einzahlen 50, dann Zeile: \"Einzahlen 50.00 -> 150.00\"\n// TODO: Auszahlen 30, dann Zeile: \"Auszahlen 30.00 -> 120.00\"\n// TODO: Auszahlen 200 (ablehnen), Zeile: \"Auszahlen 200.00 -> abgelehnt\"\n// TODO: Endausgabe\n// TODO ENDE\n\n    return 0;\n}",
+      "hints": [
+        "auszahlen soll bool zurückgeben (true=ok, false=abgelehnt).",
+        "Stand nur über Methoden ändern; Attribute bleiben private.",
+        "Für die Tests bitte exakt die vorgegebene Textausgabe verwenden."
+      ],
+      "solution": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nclass CKonto {\nprivate:\n    int kontonr;\n    double stand;\npublic:\n    void einrichten(int nr, double start)\n{ kontonr = nr; stand = start; }\n\n    void einzahlen(double betrag)\n{ stand += betrag; }\n\n    bool auszahlen(double betrag)\n{\n        if (betrag <= stand)\n{ stand -= betrag; return true; }\n        return false;\n    }\n\n    double kontostand() const { return stand; }\n\n    void ausgabe() const {\n        cout << \"Konto \" << kontonr << \": \" << stand << \"\\n\";\n    }\n};\n\nint main()\n{\n    cout << fixed << setprecision(2);\n\n    CKonto k;\n    k.einrichten(123, 100.00);\n    k.ausgabe();\n\n    k.einzahlen(50.00);\n    cout << \"Einzahlen 50.00 -> \" << k.kontostand() << \"\\n\";\n\n    k.auszahlen(30.00);\n    cout << \"Auszahlen 30.00 -> \" << k.kontostand() << \"\\n\";\n\n    if (!k.auszahlen(200.00))\n{\n        cout << \"Auszahlen 200.00 -> abgelehnt\\n\";\n    }\n\n    k.ausgabe();\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "Konto-Flow",
+          "stdin": "",
+          "expectedStdout": "Konto 123: 100.00\nEinzahlen 50.00 -> 150.00\nAuszahlen 30.00 -> 120.00\nAuszahlen 200.00 -> abgelehnt\nKonto 123: 120.00"
+        }
+      ]
+    },
+    {
+      "id": "HA2.3",
+      "title": "Konto mit Konstruktoren, static & friend",
+      "topic": "OOP-Features",
+      "difficulty": "mittel",
+      "statement": "Erweitere CKonto: (1) Konstruktoren mit sinnvoller Initialisierung inkl. eindeutiger Kontonummer per static Zähler. (2) Destruktor, der vor Auflösung den aktuellen Kontostand „auszahlt“ (Ausgabe). (3) static Methode, die die Anzahl bestehender Konten liefert. (4) friend-Funktion, die die Summe der Kontostände eines Arrays berechnet und ausgibt.",
+      "expectedIO": "Keine Eingabe. Ausgabe (genau 6 Zeilen):\nCount=2\nSum=150.00\nPayout 2: 50.00\nPayout 1: 100.00\nCount=0\nDone",
+      "starterCode": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nclass CKonto {\nprivate:\n    int kontonr;\n    double stand;\n\n    static int nextNr;\n    static int count;\npublic:\n// TODO START\n// TODO: Konstruktor: kontonr = ++nextNr; stand = start; count++\n// TODO: Destruktor: cout << \"Payout <nr>: <stand>\" << endl; count--\n// TODO: einzahlen(double)\n// TODO: static int getCount()\n// TODO ENDE\n\n    friend double summe(const CKonto* k[], int n);\n};\n\n// TODO START\n// TODO: static initialisieren\n// TODO ENDE\n// int CKonto::nextNr = 0;\n// int CKonto::count = 0;\n\n// TODO START\n// TODO: friend-Funktion (pointer array, keine Kopien!)\n// TODO ENDE\n// double summe(const CKonto* k[], int n)\n{ ... }\n\nint main()\n{\n    cout << fixed << setprecision(2);\n\n    {\n        CKonto a(100.00);\n        CKonto b(50.00);\n\n        cout << \"Count=\" << CKonto::getCount() << \"\\\\n\";\n\n        const CKonto* arr[2] = { &a, &b };\n        cout << \"Sum=\" << summe(arr, 2) << \"\\\\n\";\n    } // Destruktoren laufen hier: erst b (Nr 2), dann a (Nr 1)\n\n    cout << \"Count=\" << CKonto::getCount() << \"\\\\n\";\n    cout << \"Done\\\\n\";\n    return 0;\n}",
+      "hints": [
+        "Destruktor-Ausgaben kommen in umgekehrter Erzeugungsreihenfolge (LIFO).",
+        "count++ im Konstruktor und count-- im Destruktor; getCount() ist static.",
+        "friend summe darf auf private stand zugreifen. Für Tests: Sum=150.00."
+      ],
+      "solution": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nclass CKonto {\nprivate:\n    int kontonr;\n    double stand;\n\n    static int nextNr;\n    static int count;\npublic:\n    CKonto(double start = 0.0)\n{\n        kontonr = ++nextNr;\n        stand = start;\n        ++count;\n    }\n\n    ~CKonto()\n{\n        cout << \"Payout \" << kontonr << \": \" << stand << \"\\n\";\n        --count;\n    }\n\n    void einzahlen(double b)\n{ stand += b; }\n\n    static int getCount()\n{ return count; }\n\n    friend double summe(const CKonto* k[], int n);\n};\n\nint CKonto::nextNr = 0;\nint CKonto::count = 0;\n\ndouble summe(const CKonto* k[], int n)\n{\n    double s = 0.0;\n    for (int i = 0; i < n; ++i) s += k[i]->stand;\n    return s;\n}\n\nint main()\n{\n    cout << fixed << setprecision(2);\n\n    {\n        CKonto a(100.00);\n        CKonto b(50.00);\n\n        cout << \"Count=\" << CKonto::getCount() << \"\\n\";\n\n        const CKonto* arr[2] = { &a, &b };\n        cout << \"Sum=\" << summe(arr, 2) << \"\\n\";\n    }\n\n    cout << \"Count=\" << CKonto::getCount() << \"\\n\";\n    cout << \"Done\\n\";\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "static+destruktor",
+          "stdin": "",
+          "expectedStdout": "Count=2\nSum=150.00\nPayout 2: 50.00\nPayout 1: 100.00\nCount=0\nDone"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modul 7 – Zusammenfassung</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .card pre { overflow:auto; }
+    details.card summary { cursor:pointer; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Modul 7: Zusammenfassung (Text + Codebeispiele)</h1>
+  <p><a href="index.html">← zurück</a></p>
+</header>
+<main>
+  <div style="max-width:1100px;margin:0 auto;padding:16px">
+
+<div class="card">
+  <h2>Wie dieses Modul gedacht ist</h2>
+  <p>Modul 7 ist ein reines <strong>Spickzettel-/Zusammenfassungsmodul</strong>: keine Aufgaben, kein Editor, nur die wichtigsten Konzepte plus kurze Codebeispiele. Ideal zur Wiederholung vor Übungsblatt, Testat oder Klausur.</p>
+</div>
+
+
+<div class="card">
+  <h2>1) Von C nach C++</h2>
+  <ul>
+    <li><strong>iostream</strong> statt stdio (cin/cout).</li>
+    <li><strong>Referenzen</strong> (int&amp;) als sichere Alternative zu vielen Pointer-Parametern.</li>
+    <li><strong>Default-Parameter</strong> und <strong>Funktionsüberladung</strong>.</li>
+  </ul>
+  <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void inc(int&amp; x)
+{
+    x++;
+}
+
+int add(int a, int b = 0)
+{
+    return a + b;
+}
+
+int main()
+{
+    int v = 5;
+    inc(v);
+    cout &lt;&lt; v &lt;&lt; "\n";
+    cout &lt;&lt; add(3, 4) &lt;&lt; "\n";
+    cout &lt;&lt; add(3) &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+</div>
+
+
+<div class="card">
+  <h2>2) Objekte und Klassen</h2>
+  <ul>
+    <li><strong>Klasse</strong> = Bauplan, <strong>Objekt</strong> = Instanz.</li>
+    <li><strong>Kapselung</strong>: Attribute privat, Zugriff über Methoden.</li>
+    <li><strong>Konstruktor</strong> initialisiert; Methoden können <code>const</code> sein.</li>
+    <li><strong>static</strong> gehört zur Klasse, nicht zum Objekt.</li>
+  </ul>
+  <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Konto
+{
+private:
+    int nr;
+    double stand;
+
+public:
+    Konto(int nr0, double s0)
+        : nr(nr0), stand(s0)
+    {
+    }
+
+    void einzahlen(double b)
+    {
+        stand += b;
+    }
+
+    bool auszahlen(double b)
+    {
+        if (b &lt;= stand)
+        {
+            stand -= b;
+            return true;
+        }
+        return false;
+    }
+
+    void ausgabe() const
+    {
+        cout &lt;&lt; "Konto " &lt;&lt; nr &lt;&lt; ": " &lt;&lt; stand &lt;&lt; "\n";
+    }
+};</code></pre>
+</div>
+
+
+<div class="card">
+  <h2>3) Klassen- und Objektbeziehungen</h2>
+  <ul>
+    <li><strong>Vererbung</strong>: „ist-ein“ (Derived : public Base).</li>
+    <li><strong>Assoziation</strong>: „hat-ein“ (z.B. Kunde hat Konten) – meist Pointer/Referenzen.</li>
+    <li><strong>Komposition</strong>: starke Besitzbeziehung, Lebensdauer gekoppelt.</li>
+  </ul>
+  <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Konto
+{
+protected:
+    double stand;
+
+public:
+    Konto(double s = 0.0) : stand(s) { }
+    double getStand() const { return stand; }
+};
+
+class Sparbuch : public Konto
+{
+private:
+    double zins;
+
+public:
+    Sparbuch(double s, double z) : Konto(s), zins(z) { }
+
+    void verzinsen()
+    {
+        stand += stand * zins / 100.0;
+    }
+};
+
+class Kunde
+{
+private:
+    Konto* konten[5];
+    int n;
+
+public:
+    Kunde() : n(0) { }
+
+    void add(Konto& k)
+    {
+        if (n &lt; 5)
+        {
+            konten[n++] = &amp;k;
+        }
+    }
+
+    double saldo() const
+    {
+        double s = 0.0;
+        for (int i = 0; i &lt; n; i++)
+        {
+            s += konten[i]-&gt;getStand();
+        }
+        return s;
+    }
+};</code></pre>
+</div>
+
+
+<div class="card">
+  <h2>4) Polymorphismus</h2>
+  <ul>
+    <li><strong>virtual</strong> → späte Bindung, wenn Aufruf über Base* / Base&amp; erfolgt.</li>
+    <li><strong>override</strong> verhindert Signaturfehler.</li>
+    <li><strong>Virtueller Destruktor</strong> in Basisklassen ist Pflicht, wenn via Base* gelöscht wird.</li>
+    <li><strong>Abstrakt</strong> via rein virtuelle Methoden (<code>= 0</code>).</li>
+  </ul>
+  <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Tier
+{
+public:
+    virtual void laut() = 0;
+    virtual ~Tier() = default;
+};
+
+class Hund : public Tier
+{
+public:
+    void laut() override
+    {
+        cout &lt;&lt; "Wuff\n";
+    }
+};
+
+int main()
+{
+    Tier* t = new Hund();
+    t-&gt;laut();
+    delete t;
+    return 0;
+}</code></pre>
+</div>
+
+
+<div class="card">
+  <h2>5) Sonstiges</h2>
+
+  <h3>5.1 Projektstruktur</h3>
+  <pre><code class="language-cpp">// Konto.h
+#ifndef KONTO_H
+#define KONTO_H
+
+class Konto
+{
+private:
+    double stand;
+
+public:
+    Konto(double s = 0.0);
+    void einzahlen(double b);
+    double getStand() const;
+};
+
+#endif</code></pre>
+
+  <pre><code class="language-cpp">// Konto.cpp
+#include "Konto.h"
+
+Konto::Konto(double s) : stand(s) { }
+void Konto::einzahlen(double b) { stand += b; }
+double Konto::getStand() const { return stand; }</code></pre>
+
+  <h3>5.2 Operatorüberladung</h3>
+  <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Zahl
+{
+private:
+    int v;
+
+public:
+
+
+public:
+    Zahl(int x) : v(x) { }
+
+    Zahl operator+(const Zahl&amp; o) const
+    {
+        return Zahl(v + o.v);
+    }
+
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Zahl&amp; z)
+    {
+        os &lt;&lt; z.v;
+        return os;
+    }
+};</code></pre>
+
+  <h3>5.3 Templates</h3>
+  <pre><code class="language-cpp">template&lt;typename T&gt;
+T max2(T a, T b)
+{
+    return (a &gt; b) ? a : b;
+}</code></pre>
+
+  <h3>5.4 STL</h3>
+  <pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    vector&lt;int&gt; v = { 3, 1, 2 };
+    sort(v.begin(), v.end());
+
+    for (int x : v)
+    {
+        cout &lt;&lt; x;
+    }
+    return 0;
+}</code></pre>
+</div>
+
+
+<details class="card">
+  <summary><strong>Aus dem Script extrahierte Stichwörter: Von C nach C++</strong></summary>
+  <ul>
+    <li>Objektorientierte Programmierung</li>
+<li>Von C nach C++</li>
+<li>Prof. Dr. Welp</li>
+<li>OOP-VL-Von C nach C++</li>
+<li>Folie 2</li>
+<li>Lernziele I</li>
+<li>Sie kennen die Entwurfsziele der Programmiersprache C++.</li>
+<li>Sie wissen, warum Namensräume benötigt werden und wie man diese verwendet.</li>
+<li>Sie können die Standardein-/-ausgabeströme cin und cout zur flexiblen Datenein-/-ausgabe benutzen.</li>
+<li>Sie können die Operatoren new und delete zur dynamischen Speicherverwaltung einsetzen.</li>
+<li>Folie 3</li>
+<li>Lernziele II</li>
+  </ul>
+</details>
+
+<details class="card">
+  <summary><strong>Aus dem Script extrahierte Stichwörter: Klassen und Objekte</strong></summary>
+  <ul>
+    <li>Objektorientierte Programmierung</li>
+<li>Klassen und Objekte</li>
+<li>OOP-VL-Klassen und Objekte</li>
+<li>Lernziele</li>
+<li>Sie wissen, was ein Programmierparadigma ist.</li>
+<li>Sie wissen, was ein Objekt ist und können in Programmen mit Objekten operieren.</li>
+<li>Sie wissen, was eine Klasse ist und wie man eine solche in C++ definiert und einsetzt.</li>
+<li>Sie wissen, wie man Klassen und Objekte in der UML-Notation darstellt.</li>
+<li>Sie kennen die Zugriffsattribute public, private und protected und können diese problemangemessen einsetzen.</li>
+<li>Sie wissen, was friend-Funktionen sind und in welchen Fällen ihr Einsatz sinnvoll ist.</li>
+<li>Sie wissen, was statische Klassenelemente sind und wozu diese eingesetzt werden können.</li>
+<li>Agenda</li>
+  </ul>
+</details>
+
+<details class="card">
+  <summary><strong>Aus dem Script extrahierte Stichwörter: Klassen- und Objektbeziehungen</strong></summary>
+  <ul>
+    <li>Objektorientierte Programmierung</li>
+<li>Klassen- und Objektbeziehungen</li>
+<li>OOP-VL-Klassen- und Objektbeziehungen</li>
+<li>Lernziele</li>
+<li>Sie können das Konzept der Vererbung in eigenen C++-Programmen problemadäquat anwenden.</li>
+<li>Sie kennen die Funktionsweise von Konstruktoren und Destruktoren in Vererbungshierachien.</li>
+<li>Agenda</li>
+<li>Vererbung</li>
+<li>Motivation</li>
+<li>Begriffe und Eigenschaften</li>
+<li>Zugriffsattribute und Ableitungsformen</li>
+<li>Redefinieren von Methoden</li>
+  </ul>
+</details>
+
+<details class="card">
+  <summary><strong>Aus dem Script extrahierte Stichwörter: Polymorphismus</strong></summary>
+  <ul>
+    <li>Objektorientierte Programmierung</li>
+<li>Polymorphismus</li>
+<li>OOP-VL-Polymorphismus</li>
+<li>Lernziele I</li>
+<li>Sie wissen, wie Typumwandlung in Klassenhierarchien mittels Instanzenzuweisung und Pointern funktioniert.</li>
+<li>Sie wissen, was unter Polymorphismus zu verstehen ist und welche Vorteile sich mit dem Konzept verbinden.</li>
+<li>Sie wissen, was man unter "später Bindung" versteht.</li>
+<li>Sie wissen, was unter einer virtuellen Methode zu verstehen ist und wie man eine Methode als virtuell kennzeichnet.</li>
+<li>Sie wissen, was rein virtuelle Methoden sind.</li>
+<li>Lernziele II</li>
+<li>Sie wissen, was eine abstrakte Basisklasse ist und wozu abstrakte Basisklassen eingesetzt werden können.</li>
+<li>Sie können polymorphe Methoden zur programmier-sprachlichen Lösung von Problemen einsetzen.</li>
+  </ul>
+</details>
+
+<details class="card">
+  <summary><strong>Aus dem Script extrahierte Stichwörter: Operatorüberladung</strong></summary>
+  <ul>
+    <li>Objektorientierte Programmierung</li>
+<li>Überladen von Operatoren</li>
+<li>OOP-VL-Überladen von Operatoren</li>
+<li>Lernziele I</li>
+<li>Sie wissen, was man unter "Überladung von Operatoren" versteht.</li>
+<li>Sie wissen, welche Vorteile mit dem Überladen von Operatoren verbunden sein können.</li>
+<li>Sie wissen, welche Operatoren überladen werden können und welche nicht.</li>
+<li>Sie sind in der Lage, Operatoren für selbstdefinierte Klassen zu überladen.</li>
+<li>Motivation</li>
+<li>Wäre es nicht wünschenswert, Objekte der selbstdefinierten Klasse CComplex wie folgt benutzen zu können?</li>
+<li>#include <iostream></li>
+<li>using namespace std;</li>
+  </ul>
+</details>
+
+<details class="card">
+  <summary><strong>Aus dem Script extrahierte Stichwörter: Generische Programmierung</strong></summary>
+  <ul>
+    <li>Objektorientierte Programmierung</li>
+<li>Generische Programmmierung</li>
+<li>Prof. Dr. Welp</li>
+<li>OOP-VL-Generische Programmmierung</li>
+<li>Folie 2</li>
+<li>Lernziele</li>
+<li>Sie wissen, was man unter "generischer Programmierung" versteht und kennen die Vorteile dieses Programmierstils.</li>
+<li>Sie verstehen die Funktionsweise von Funktions- und Klassentemplates.</li>
+<li>Sie kennen die wesentlichen Komponenten der STL und können diese problemadäquat anwenden.</li>
+<li>Folie 3</li>
+<li>Agenda</li>
+<li>Einführung</li>
+  </ul>
+</details>
+
+<details class="card">
+  <summary><strong>Aus dem Script extrahierte Stichwörter: STL (PDF)</strong></summary>
+  <ul>
+    <li>1 2 3   …  p a[0] a a+10 a+9  a[1]  a[9]</li>
+<li>1 2 3   …  it begin() end() Vector v</li>
+<li>1 it begin() end() Liste aList 2 3 …</li>
+  </ul>
+</details>
+
+  </div>
+</main>
+</body>
+</html>

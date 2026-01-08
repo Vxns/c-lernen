@@ -1,0 +1,151 @@
+{
+  "id": "module4",
+  "title": "Polymorphismus",
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Polymorphismus & späte Bindung",
+      "summary": "Polymorphismus bedeutet: gleiche Schnittstelle, unterschiedliches Verhalten entlang einer Klassenhierarchie. Über Basisklassen-Zeiger/-Referenzen entscheidet zur Laufzeit der Objekttyp.",
+      "points": [
+        "Ohne virtual: Aufruf wird über den Zeigertyp (Basisklasse) gebunden (frühe Bindung).",
+        "Mit virtual: Aufruf wird über den tatsächlichen Objekttyp gebunden (späte Bindung).",
+        "Polymorphie funktioniert in C++ praktisch nur über Zeiger/Referenzen (nicht per Wertzuweisung)."
+      ],
+      "miniCheck": [
+        "Warum funktioniert Polymorphie nicht zuverlässig bei Wertzuweisung (slicing)?",
+        "Was ist der Unterschied zwischen früher und später Bindung?"
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Virtuelle Destruktoren",
+      "summary": "Wenn eine Klasse virtuelle Methoden hat, sollte ihr Destruktor virtuell sein – sonst kann delete über Basisklassenzeiger unvollständig löschen.",
+      "points": [
+        "Konstruktoren dürfen nicht virtuell sein.",
+        "delete über Basisklassenzeiger ruft ohne virtual ~Base() nur den Base-Destruktor.",
+        "Mit virtual ~Base() werden erst Derived, dann Base zerstört."
+      ],
+      "miniCheck": [
+        "Wann ist ein virtueller Destruktor zwingend?",
+        "Warum sind Konstruktoren nicht virtuell?"
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Abstrakte Basisklassen & rein virtuelle Methoden",
+      "summary": "Abstrakte Basisklassen definieren eine Schnittstelle. Eine Klasse ist abstrakt, wenn sie mindestens eine rein virtuelle Methode enthält (=0).",
+      "points": [
+        "Rein virtuelle Methode: virtual void f() = 0; → muss in instanziierbaren Derived-Klassen überschrieben werden.",
+        "Instanzen abstrakter Basisklassen sind nicht erlaubt.",
+        "Rein virtuelle Methoden dürfen optional einen Implementationsteil haben (selten, aber möglich)."
+      ],
+      "miniCheck": [
+        "Was erzwingt eine rein virtuelle Methode in abgeleiteten Klassen?",
+        "Warum nutzt man abstrakte Basisklassen in APIs?"
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Typbestimmung: dynamic_cast und typeid",
+      "summary": "RTTI ermöglicht sichere Typprüfungen in Hierarchien mit virtuellen Methoden.",
+      "points": [
+        "dynamic_cast<Derived*>(basePtr) liefert nullptr, wenn basePtr nicht auf Derived zeigt.",
+        "typeid(*ptr).name() liefert Typinformationen zur Laufzeit.",
+        "dynamic_cast braucht Polymorphie (mindestens eine virtuelle Methode in der Basisklasse)."
+      ],
+      "miniCheck": [
+        "Wann liefert dynamic_cast nullptr?",
+        "Warum benötigt dynamic_cast eine virtuelle Methode in der Basisklasse?"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "HA4.1",
+      "title": "Banksoftware: virtuelle ausgabe(), einzahlen(), auszahlen()",
+      "topic": "Polymorphismus",
+      "difficulty": "mittel",
+      "statement": "Erweitere CKonto/CSparbuch/CGirokonto so, dass ausgabe() den Kontotyp und Besonderheiten (Zinssatz/Kredit) mit ausgibt. Mache ausgabe() in CKonto virtuell und teste, dass über CKonto*-Zeiger die richtige ausgabe() läuft. Mache anschließend auch einzahlen() und auszahlen() virtuell. Simuliere Ein-/Auszahlungen über einen Kunden, der Konten verwaltet.",
+      "expectedIO": "Für Submit: Ausgabe genau 3 Zeilen:\nSparbuch: stand=100.00 zinssatz=3.30\nGiro: stand=-50.00 kredit=200.00\nSaldo=50.00",
+      "starterCode": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nclass CKonto {\nprotected:\n    double stand;\npublic:\n    CKonto(double s=0):stand(s)\n{}\n// TODO START\n// TODO: virtual machen\n// TODO ENDE\n    void einzahlen(double b)\n{ stand += b; }\n    bool auszahlen(double b)\n{\n        if(b <= stand)\n{ stand -= b; return true; }\n        return false;\n    }\n// TODO START\n// TODO: virtual ausgabe()\n// TODO ENDE\n    void ausgabe() const {\n        cout << \"Konto: stand=\" << stand << \"\\n\";\n    }\n    double getStand() const { return stand; }\n// TODO START\n// TODO: virtueller Destruktor später im Modul\n// TODO ENDE\n};\n\nclass CSparbuch : public CKonto {\n    double zinssatz;\npublic:\n    CSparbuch(double s=0):CKonto(s),zinssatz(3.3)\n{}\n    void verzinsen()\n{ stand += stand*zinssatz/100.0; }\n// TODO START\n// TODO: ausgabe() überschreiben\n// TODO ENDE\n};\n\nclass CGirokonto : public CKonto {\n    double kredit;\npublic:\n    CGirokonto(double s=0,double k=0):CKonto(s),kredit(k)\n{}\n// TODO START\n// TODO: auszahlen() überschreiben (Überziehung bis kredit erlauben)\n// TODO: ausgabe() überschreiben\n// TODO ENDE\n};\n\nclass CBankkunde {\n    CKonto* konten[5];\n    int anzahl;\npublic:\n    CBankkunde():anzahl(0)\n{}\n    void addKonto(CKonto& k)\n{ if(anzahl<5) konten[anzahl++] = &k; }\n    double gesamtSaldo() const {\n        double s=0;\n        for(int i=0;i<anzahl;i++) s += konten[i]->getStand();\n        return s;\n    }\n};\n\nint main()\n{\n    cout << fixed << setprecision(2);\n\n    CSparbuch s(100.00);\n    CGirokonto g(0.00, 200.00);\n\n// TODO START\n// TODO: Über Basisklassenzeiger ausgeben:\n// TODO ENDE\n    CKonto* pk1 = &s;\n    CKonto* pk2 = &g;\n\n// TODO START\n// TODO: g soll 50 auszahlen (→ -50 erlaubt)\n// TODO: Ausgabe wie im expectedIO\n// TODO: Kunde verwaltet beide Konten und gibt Saldo aus\n// TODO ENDE\n\n    return 0;\n}",
+      "hints": [
+        "Markiere in CKonto: virtual void ausgabe() const; virtual void einzahlen(double); virtual bool auszahlen(double);",
+        "CSparbuch::ausgabe() soll 'Sparbuch: stand=... zinssatz=...' drucken.",
+        "CGirokonto::auszahlen(): wenn stand + kredit >= b, dann stand -= b.",
+        "Für Submit: s(100) bleibt 100; g zahlt 50 aus → stand=-50; Saldo=50."
+      ],
+      "solution": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nclass CKonto {\nprotected:\n    double stand;\npublic:\n    CKonto(double s=0):stand(s)\n{}\n    virtual void einzahlen(double b)\n{ stand += b; }\n    virtual bool auszahlen(double b)\n{\n        if(b <= stand)\n{ stand -= b; return true; }\n        return false;\n    }\n    virtual void ausgabe() const {\n        cout << \"Konto: stand=\" << stand << \"\\n\";\n    }\n    double getStand() const { return stand; }\n    virtual ~CKonto() = default;\n};\n\nclass CSparbuch : public CKonto {\n    double zinssatz;\npublic:\n    CSparbuch(double s=0):CKonto(s),zinssatz(3.3)\n{}\n    void verzinsen()\n{ stand += stand*zinssatz/100.0; }\n    void ausgabe() const override {\n        cout << \"Sparbuch: stand=\" << stand << \" zinssatz=\" << zinssatz << \"\\n\";\n    }\n};\n\nclass CGirokonto : public CKonto {\n    double kredit;\npublic:\n    CGirokonto(double s=0,double k=0):CKonto(s),kredit(k)\n{}\n    bool auszahlen(double b) override {\n        if(stand + kredit >= b)\n{ stand -= b; return true; }\n        return false;\n    }\n    void ausgabe() const override {\n        cout << \"Giro: stand=\" << stand << \" kredit=\" << kredit << \"\\n\";\n    }\n};\n\nclass CBankkunde {\n    CKonto* konten[5];\n    int anzahl;\npublic:\n    CBankkunde():anzahl(0)\n{}\n    void addKonto(CKonto& k)\n{ if(anzahl<5) konten[anzahl++] = &k; }\n    double gesamtSaldo() const {\n        double s=0;\n        for(int i=0;i<anzahl;i++) s += konten[i]->getStand();\n        return s;\n    }\n};\n\nint main()\n{\n    cout << fixed << setprecision(2);\n\n    CSparbuch s(100.00);\n    CGirokonto g(0.00, 200.00);\n\n    CKonto* pk1 = &s;\n    CKonto* pk2 = &g;\n\n    pk2->auszahlen(50.00);\n\n    pk1->ausgabe();\n    pk2->ausgabe();\n\n    CBankkunde k;\n    k.addKonto(s);\n    k.addKonto(g);\n    cout << \"Saldo=\" << k.gesamtSaldo() << \"\\n\";\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "Polymorphie-Bank",
+          "stdin": "",
+          "expectedStdout": "Sparbuch: stand=100.00 zinssatz=3.30\nGiro: stand=-50.00 kredit=200.00\nSaldo=50.00"
+        }
+      ]
+    },
+    {
+      "id": "HA4.2",
+      "title": "Virtueller Destruktor: delete über Basisklassenzeiger",
+      "topic": "Destruktoren",
+      "difficulty": "leicht",
+      "statement": "Erzeuge ein Objekt der abgeleiteten Klasse über new und speichere es in einem Basisklassenzeiger. Lösche es über delete. Sorge dafür, dass beide Destruktoren ausgeführt werden (Derived dann Base).",
+      "expectedIO": "Ausgabe (genau 2 Zeilen):\nDel: Derived\nDel: Base",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Base {\npublic:\n// TODO START\n// TODO: virtuellen Destruktor\n// TODO ENDE\n    ~Base()\n{ cout << \"Del: Base\\n\"; }\n};\n\nclass Derived : public Base {\npublic:\n    ~Derived()\n{ cout << \"Del: Derived\\n\"; }\n};\n\nint main()\n{\n    Base* p = new Derived();\n    delete p;\n    return 0;\n}",
+      "hints": [
+        "Mache den Destruktor in Base virtuell: virtual ~Base(){...}",
+        "Erwartete Reihenfolge: zuerst Derived, dann Base."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass Base {\npublic:\n    virtual ~Base()\n{ cout << \"Del: Base\\n\"; }\n};\n\nclass Derived : public Base {\npublic:\n    ~Derived()\n{ cout << \"Del: Derived\\n\"; }\n};\n\nint main()\n{\n    Base* p = new Derived();\n    delete p;\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "virt-destructor",
+          "stdin": "",
+          "expectedStdout": "Del: Derived\nDel: Base"
+        }
+      ]
+    },
+    {
+      "id": "HA4.3",
+      "title": "Abstrakte Basisklasse: rein virtuelle Methode",
+      "topic": "Abstrakte Klassen",
+      "difficulty": "mittel",
+      "statement": "Definiere eine abstrakte Basisklasse Fahrzeug mit rein virtuellen Methoden ausgabe() und alarmieren(). Implementiere Auto und Fahrrad, überschreibe beide Methoden. Lege ein Array von Fahrzeug* an und rufe in einer Schleife ausgabe() und alarmieren() auf.",
+      "expectedIO": "Ausgabe (genau 4 Zeilen):\nAuto\nhuuup-huuup\nFahrrad\nklingeling",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Fahrzeug {\npublic:\n// TODO START\n// TODO: rein virtuelle Methoden\n// TODO ENDE\n};\n\nclass Auto : public Fahrzeug {\npublic:\n// TODO START\n// TODO: ausgabe/alarmieren\n// TODO ENDE\n};\n\nclass Fahrrad : public Fahrzeug {\npublic:\n// TODO START\n// TODO: ausgabe/alarmieren\n// TODO ENDE\n};\n\nint main()\n{\n    Fahrzeug* f[2];\n    f[0] = new Auto();\n    f[1] = new Fahrrad();\n\n    for(int i=0;i<2;i++)\n{\n// TODO START\n// TODO: polymorph aufrufen\n// TODO ENDE\n    }\n\n// TODO START\n// TODO: Speicher freigeben (virtualer Destruktor in Base!)\n// TODO ENDE\n    return 0;\n}",
+      "hints": [
+        "In Fahrzeug: virtual void ausgabe() = 0; virtual void alarmieren() = 0; und virtual ~Fahrzeug(){}",
+        "In Auto/Fahrrad: Methoden mit override definieren.",
+        "Delete in Schleife; sonst Leak."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass Fahrzeug {\npublic:\n    virtual void ausgabe() = 0;\n    virtual void alarmieren() = 0;\n    virtual ~Fahrzeug() = default;\n};\n\nclass Auto : public Fahrzeug {\npublic:\n    void ausgabe() override { cout << \"Auto\\n\"; }\n    void alarmieren() override { cout << \"huuup-huuup\\n\"; }\n};\n\nclass Fahrrad : public Fahrzeug {\npublic:\n    void ausgabe() override { cout << \"Fahrrad\\n\"; }\n    void alarmieren() override { cout << \"klingeling\\n\"; }\n};\n\nint main()\n{\n    Fahrzeug* f[2];\n    f[0] = new Auto();\n    f[1] = new Fahrrad();\n\n    for(int i=0;i<2;i++)\n{\n        f[i]->ausgabe();\n        f[i]->alarmieren();\n    }\n\n    for(int i=0;i<2;i++) delete f[i];\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "abstract+poly",
+          "stdin": "",
+          "expectedStdout": "Auto\nhuuup-huuup\nFahrrad\nklingeling"
+        }
+      ]
+    },
+    {
+      "id": "HA4.4",
+      "title": "RTTI: dynamic_cast prüfen",
+      "topic": "Typbestimmung",
+      "difficulty": "mittel",
+      "statement": "Erzeuge zwei Basiszeiger: einer zeigt auf Auto, der andere auf Fahrrad. Nutze dynamic_cast, um zu prüfen, ob ein Basiszeiger tatsächlich auf Auto zeigt. Gib für beide Zeiger eine Zeile aus: 'isAuto' oder 'notAuto'.",
+      "expectedIO": "Ausgabe (genau 2 Zeilen):\nisAuto\nnotAuto",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Fahrzeug {\npublic:\n    virtual void dummy()\n{} // RTTI braucht Polymorphie\n    virtual ~Fahrzeug() = default;\n};\n\nclass Auto : public Fahrzeug {};\nclass Fahrrad : public Fahrzeug {};\n\nint main()\n{\n    Fahrzeug* a = new Auto();\n    Fahrzeug* f = new Fahrrad();\n\n// TODO START\n// TODO: dynamic_cast<Auto*>(...) prüfen und je eine Zeile ausgeben\n// TODO ENDE\n\n    delete a;\n    delete f;\n    return 0;\n}",
+      "hints": [
+        "Auto* pa = dynamic_cast<Auto*>(ptr); pa==nullptr? → nicht Auto.",
+        "dynamic_cast liefert nullptr, wenn Typ nicht passt."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass Fahrzeug {\npublic:\n    virtual void dummy()\n{}\n    virtual ~Fahrzeug() = default;\n};\n\nclass Auto : public Fahrzeug {};\nclass Fahrrad : public Fahrzeug {};\n\nint main()\n{\n    Fahrzeug* a = new Auto();\n    Fahrzeug* f = new Fahrrad();\n\n    cout << (dynamic_cast<Auto*>(a) ? \"isAuto\" : \"notAuto\") << \"\\n\";\n    cout << (dynamic_cast<Auto*>(f) ? \"isAuto\" : \"notAuto\") << \"\\n\";\n\n    delete a;\n    delete f;\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "dynamic_cast",
+          "stdin": "",
+          "expectedStdout": "isAuto\nnotAuto"
+        }
+      ]
+    }
+  ]
+}

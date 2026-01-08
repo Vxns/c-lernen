@@ -1,0 +1,186 @@
+{
+  "id": "module1",
+  "title": "Von C nach C++",
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Motivation: Von C zu C++",
+      "summary": "C++ ist eine echte Obermenge von C und adressiert typische Schwächen von C (u.a. Datentypen, Modularisierung, Typsicherheit).",
+      "points": [
+        "C: maschinennah, effizient, systemnah; C++: problemnah und stärker strukturiert.",
+        "C++ ergänzt u.a. bool, string, Referenzen, Funktionsüberladung, (später) Klassen/Objekte.",
+        "Ziel: robustere Programme durch bessere Typprüfung und Abstraktion."
+      ],
+      "miniCheck": [
+        "Warum sind gleichartige Funktionen in C oft mit unterschiedlichen Namen versehen (z.B. add_float/add_double)?",
+        "Was ist der Vorteil von Referenzen gegenüber reiner call-by-value-Übergabe?"
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Namensräume und Streams",
+      "summary": "Namensräume lösen Namenskonflikte; cin/cout ersetzen scanf/printf durch typsichere Stream-Operatoren.",
+      "points": [
+        "namespace + Gültigkeitsoperator :: zur eindeutigen Qualifikation (A::x).",
+        "using namespace std; macht Standardbibliothek bequemer nutzbar.",
+        "cin >> und cout << sind typgerecht; Manipulatoren (iomanip) für Formatierung."
+      ],
+      "miniCheck": [
+        "Wann ist '::x' ohne Namensraum nützlich?",
+        "Warum braucht cout keine printf-Formatstrings?"
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "new/delete, Defaultparameter, Überladung, Referenzen",
+      "summary": "C++ erweitert C um komfortables Speichermanagement, flexible Funktionssignaturen und Referenzen.",
+      "points": [
+        "new/delete als Alternative zu malloc/free; bei Arrays delete[].",
+        "Defaultparameter: Werte dürfen von rechts nach links weggelassen werden.",
+        "Überladung: Unterscheidung nach Anzahl/Typ der Parameter (Rückgabetyp zählt nicht).",
+        "Referenzen (&) sind Aliase; nützlich für call-by-reference und Rückgabe von Element-Referenzen."
+      ],
+      "miniCheck": [
+        "Warum darf einem Default-Parameter kein Parameter ohne Default folgen?",
+        "Warum sollte man nie eine Referenz auf eine lokale Variable zurückgeben?"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "HA1.1",
+      "title": "new/delete: Array dynamisch anlegen",
+      "topic": "Speicherverwaltung",
+      "difficulty": "leicht",
+      "statement": "Lies eine positive Ganzzahl n ein. Alloziere dynamisch ein Feld für n Ganzzahlen, fülle es mit 0..n-1, gib alle Werte zeilenweise aus und gib den Speicher wieder frei.",
+      "expectedIO": "Eingabe: n (eine Zahl). Ausgabe: n Zeilen, jeweils der Wert i (0..n-1).",
+      "defaultStdin": "5",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int n;\n    cin >> n;\n\n// TODO START\n// TODO: dynamisches Array anlegen (new), füllen, ausgeben, freigeben (delete[])\n// TODO ENDE\n    // Tipp: int* a = new int[n];\n\n    return 0;\n}",
+      "tests": [
+        {
+          "name": "n=1",
+          "stdin": "1\n",
+          "expectedStdout": "0"
+        },
+        {
+          "name": "n=5",
+          "stdin": "5\n",
+          "expectedStdout": "0\n1\n2\n3\n4"
+        }
+      ],
+      "hints": [
+        "Allokation: int* a = new int[n];",
+        "Füllen: for (int i=0; i<n; ++i) a[i]=i;",
+        "Freigabe: delete[] a; (bei Arrays immer mit [])."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int n;\n    cin >> n;\n\n    int* a = new int[n];\n    for (int i = 0; i < n; ++i) a[i] = i;\n\n    for (int i = 0; i < n; ++i) cout << a[i] << \"\\n\";\n\n    delete[] a;\n    return 0;\n}\n"
+    },
+    {
+      "id": "HA1.2",
+      "title": "Defaultparameter & Überladung: flaeche()",
+      "topic": "Funktionen",
+      "difficulty": "mittel",
+      "statement": "Schreibe zwei Funktionen namens flaeche zur Berechnung von Kreis-/Quadratfläche (1 Seitenlänge + int-Kenner) und Rechteckfläche (2 Seitenlängen). Default soll Quadrat sein. Teste in main().",
+      "expectedIO": "Keine feste I/O-Vorgabe. Für Tests: drucke drei Zeilen: Quadrat(3), Kreis(3), Rechteck(3,4). Verwende 2 Nachkommastellen.",
+      "starterCode": "#include <iostream>\n#include <iomanip>\n#include <cmath>\nusing namespace std;\n\n// TODO START\n// TODO: flaeche für Quadrat/Kreis\n// TODO ENDE\n// Kennung: 0 = Quadrat (Default), 1 = Kreis\n// TODO START\n// TODO: flaeche für Rechteck\n// TODO ENDE\n\nint main()\n{\n    cout << fixed << setprecision(2);\n\n    // Erwartete Ausgabe (3 Zeilen):\n    // 9.00\n    // 28.27\n    // 12.00\n\n    return 0;\n}",
+      "tests": [
+        {
+          "name": "Formatcheck",
+          "stdin": "",
+          "expectedStdout": "9.00\n28.27\n12.00"
+        }
+      ],
+      "hints": [
+        "Überladung: flaeche(double a, int typ=0) und flaeche(double a, double b).",
+        "Kreis: typ==1 -> M_PI*a*a (oder acos(-1) statt M_PI). Quadrat: a*a.",
+        "Für Tests: genau 3 Zeilen mit fixed<<setprecision(2)."
+      ],
+      "solution": "#include <iostream>\n#include <iomanip>\n#include <cmath>\nusing namespace std;\n\ndouble flaeche(double a, int typ = 0)\n{ // 0 Quadrat, 1 Kreis\n    const double PI = acos(-1.0);\n    if (typ == 1) return PI * a * a;\n    return a * a;\n}\n\ndouble flaeche(double a, double b)\n{ // Rechteck\n    return a * b;\n}\n\nint main()\n{\n    cout << fixed << setprecision(2);\n    cout << flaeche(3) << \"\\n\";\n    cout << flaeche(3, 1) << \"\\n\";\n    cout << flaeche(3, 4) << \"\\n\";\n    return 0;\n}\n"
+    },
+    {
+      "id": "HA1.3",
+      "title": "Referenzen als Parameter: secToHMS",
+      "topic": "Referenzen",
+      "difficulty": "mittel",
+      "statement": "Implementiere secToHMS, die Sekunden in Stunden/Minuten/Sekunden zerlegt. Version A mit Referenzen, Version B mit Zeigern. Teste beide in main().",
+      "expectedIO": "Für Tests: Lies eine Zahl s ein und gib exakt 'H M S' (mit Leerzeichen) in einer Zeile aus.",
+      "defaultStdin": "3661",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\n// Version A: Referenzen\nvoid secToHMS_ref(int sec, int &h, int &m, int &s)\n{\n// TODO START\n// TODO\n// TODO ENDE\n}\n\n// Version B: Zeiger\nvoid secToHMS_ptr(int sec, int *h, int *m, int *s)\n{\n// TODO START\n// TODO\n// TODO ENDE\n}\n\nint main()\n{\n    int sec;\n    cin >> sec;\n\n    int h=0, m=0, s=0;\n    secToHMS_ref(sec, h, m, s);\n    cout << h << \" \" << m << \" \" << s << \"\\\\n\";\n\n    // Optional: zweite Ausgabe für Pointer-Version (für die Website als Lerncheck),\n    // aber für die automatischen Tests bitte NUR die erste Zeile ausgeben.\n    // secToHMS_ptr(sec, &h, &m, &s);\n    // cout << h << \" \" << m << \" \" << s << \"\\\\n\";\n\n    return 0;\n}",
+      "tests": [
+        {
+          "name": "3661",
+          "stdin": "3661\n",
+          "expectedStdout": "1 1 1"
+        },
+        {
+          "name": "59",
+          "stdin": "59\n",
+          "expectedStdout": "0 0 59"
+        }
+      ],
+      "hints": [
+        "Stunden: h = sec / 3600; Rest: sec % 3600.",
+        "Minuten: m = rest / 60; Sekunden: s = rest % 60.",
+        "Pointer-Version: *h = ...; Zugriff über Dereferenzierung."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nvoid secToHMS_ref(int sec, int &h, int &m, int &s)\n{\n    h = sec / 3600;\n    int rest = sec % 3600;\n    m = rest / 60;\n    s = rest % 60;\n}\n\nvoid secToHMS_ptr(int sec, int *h, int *m, int *s)\n{\n    *h = sec / 3600;\n    int rest = sec % 3600;\n    *m = rest / 60;\n    *s = rest % 60;\n}\n\nint main()\n{\n    int sec;\n    cin >> sec;\n\n    int h=0, m=0, s=0;\n    secToHMS_ref(sec, h, m, s);\n    cout << h << \" \" << m << \" \" << s << \"\\n\";\n    return 0;\n}\n"
+    },
+    {
+      "id": "HA1.4",
+      "title": "Referenz als Rückgabewert: größtes Array-Element",
+      "topic": "Referenzen",
+      "difficulty": "mittel",
+      "statement": "Schreibe eine Funktion, die ein Feld aus 5 positiven Ganzzahlen übergeben bekommt und eine Referenz auf das Feldelement zurückgibt, das die größte Ganzzahl enthält. Nutze die Funktion in einer Schleife im Hauptprogramm, die dafür sorgt, dass die Feldkomponenten – beginnend mit dem größten – der Reihe nach auf 0 gesetzt werden. Belege die Funktionstüchtigkeit durch passende Ausgaben.",
+      "expectedIO": "Eingabe: 5 positive Ganzzahlen. Ausgabe: 5 Zeilen; nach jedem Schritt die 5 Feldwerte (durch Leerzeichen getrennt), nachdem das aktuell größte Element auf 0 gesetzt wurde.",
+      "defaultStdin": "3 9 2 7 5",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\n// TODO START\n// TODO: Gib eine Referenz auf das größte Element zurück.\n// TODO ENDE\n// Tipp: int& maxRef(int a[5])\n{ ... }\nint& maxRef(int a[5])\n{\n// TODO START\n// TODO\n// TODO ENDE\n}\n\nint main()\n{\n    int a[5];\n    for (int i = 0; i < 5; ++i) cin >> a[i];\n\n// TODO START\n// TODO: 5-mal das aktuell größte Element auf 0 setzen\n// TODO ENDE\n    // und nach jedem Schritt das gesamte Array ausgeben.\n\n    return 0;\n}",
+      "hints": [
+        "Die Funktion muss int& zurückgeben, damit Sie das Element direkt ändern können: maxRef(a) = 0;",
+        "Max suchen: Index des größten Elements merken und am Ende return a[idx];",
+        "In main: for (int k=0; k<5; ++k) { maxRef(a)=0; Array ausgeben }"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint& maxRef(int a[5])\n{\n    int idx = 0;\n    for (int i = 1; i < 5; ++i)\n{\n        if (a[i] > a[idx]) idx = i;\n    }\n    return a[idx];\n}\n\nint main()\n{\n    int a[5];\n    for (int i = 0; i < 5; ++i) cin >> a[i];\n\n    for (int k = 0; k < 5; ++k)\n{\n        maxRef(a) = 0;\n\n        for (int i = 0; i < 5; ++i)\n{\n            if (i) cout << \" \";\n            cout << a[i];\n        }\n        cout << \"\\n\";\n    }\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "einfach",
+          "stdin": "3 9 2 7 5\n",
+          "expectedStdout": "3 0 2 7 5\n3 0 2 0 5\n3 0 2 0 0\n0 0 2 0 0\n0 0 0 0 0"
+        },
+        {
+          "name": "bereits sortiert",
+          "stdin": "10 9 8 7 6\n",
+          "expectedStdout": "0 9 8 7 6\n0 0 8 7 6\n0 0 0 7 6\n0 0 0 0 6\n0 0 0 0 0"
+        }
+      ]
+    },
+    {
+      "id": "HA1.5",
+      "title": "Default-Parameter & Überladung: Phase einer komplexen Zahl",
+      "topic": "Funktionen",
+      "difficulty": "mittel",
+      "statement": "Gegeben ist struct ComplexT{ double r,i; }; Schreibe eine Funktion phase zur Berechnung der Phase einer komplexen Zahl z. Die Phase soll wahlweise in Bogenmaß, Grad oder Gon (Vollkreis = 400 gon) geliefert werden. Das wird über einen zweiten Parameter einheit (0: Bogenmaß, 1: Grad, 2: Gon) gesteuert. Die Einheit soll optional sein; wenn sie weggelassen wird, soll mit Bogenmaß gerechnet werden. Löse das Problem auf zwei Arten: (1) phase überladen, (2) phase mit Defaultparametern definieren. Hinweis: Verwende atan2 aus <cmath>.",
+      "expectedIO": "Eingabe: r i (zwei double). Ausgabe: 3 Zeilen (fixed, 4 Nachkommastellen): phase(z) in Rad, dann Grad, dann Gon.",
+      "defaultStdin": "1 1",
+      "starterCode": "#include <iostream>\n#include <iomanip>\n#include <cmath>\nusing namespace std;\n\nstruct ComplexT{\n    double r, i;\n};\n\n// Lösung (1): Überladung (TODO)\n// double phase(ComplexT z);                 // Rad\n// double phase(ComplexT z, int einheit);    // Rad/Grad/Gon\n\n// Lösung (2): Defaultparameter (TODO)\n// double phaseDef(ComplexT z, int einheit = 0);\n\nint main()\n{\n    ComplexT z;\n    cin >> z.r >> z.i;\n\n    cout << fixed << setprecision(4);\n\n// TODO START\n// TODO: Gib 3 Zeilen aus:\n// TODO ENDE\n    // Rad:  phase(...)\n    // Grad: phase(..., 1)\n    // Gon:  phase(..., 2)\n\n    return 0;\n}",
+      "hints": [
+        "Bogenmaß: rad = atan2(z.i, z.r);",
+        "PI: const double PI = acos(-1.0);",
+        "Umrechnen: deg = rad * 180/PI; gon = rad * 200/PI;",
+        "Achte auf fixed + setprecision(4), damit die Tests passen."
+      ],
+      "solution": "#include <iostream>\n#include <iomanip>\n#include <cmath>\nusing namespace std;\n\nstruct ComplexT{\n    double r, i;\n};\n\n// (1) Überladung\ndouble phase(ComplexT z)\n{                 // Default: Rad\n    return atan2(z.i, z.r);\n}\ndouble phase(ComplexT z, int einheit)\n{    // 0: Rad, 1: Grad, 2: Gon\n    const double PI = acos(-1.0);\n    double rad = atan2(z.i, z.r);\n    if (einheit == 1) return rad * 180.0 / PI;\n    if (einheit == 2) return rad * 200.0 / PI;\n    return rad;\n}\n\n// (2) Defaultparameter (separate Funktion, um beides zu zeigen)\ndouble phaseDef(ComplexT z, int einheit = 0)\n{\n    const double PI = acos(-1.0);\n    double rad = atan2(z.i, z.r);\n    if (einheit == 1) return rad * 180.0 / PI;\n    if (einheit == 2) return rad * 200.0 / PI;\n    return rad;\n}\n\nint main()\n{\n    ComplexT z;\n    cin >> z.r >> z.i;\n\n    cout << fixed << setprecision(4);\n\n    cout << phase(z) << \"\\n\";\n    cout << phase(z, 1) << \"\\n\";\n    cout << phase(z, 2) << \"\\n\";\n\n    return 0;\n}\n",
+      "tests": [
+        {
+          "name": "1+1i",
+          "stdin": "1 1\n",
+          "expectedStdout": "0.7854\n45.0000\n50.0000"
+        },
+        {
+          "name": "0+1i",
+          "stdin": "0 1\n",
+          "expectedStdout": "1.5708\n90.0000\n100.0000"
+        }
+      ]
+    }
+  ]
+}

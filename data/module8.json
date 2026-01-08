@@ -1,0 +1,122 @@
+{
+  "id": "module8",
+  "title": "Musterklausur – Lösungen + Herangehensweise",
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Wie du Modul 8 nutzt",
+      "summary": "Bearbeite jede Klausuraufgabe im Editor. Lies zuerst die Erklärung (Warum), dann ergänze den Code in den TODO-Blöcken. Nutze Hilfen sparsam.",
+      "points": [
+        "Links wählst du die Klausuraufgabe.",
+        "Rechts ergänzst du Code nur im TODO-Bereich.",
+        "Submit prüft mit Tests (wie in der Muster-Ausgabe)."
+      ],
+      "miniCheck": [
+        "Kann ich die Aufgabe auch ohne Lösung erklären?",
+        "Sind Randfälle (z.B. Übertrag bei Zeit) bedacht?"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "K1a",
+      "title": "Aufgabe 1.1 – round: Überladung & Default",
+      "topic": "Von C nach C++",
+      "difficulty": "mittel",
+      "statement": "\n<h3>Was ist gefragt?</h3>\n<p>Du sollst <code>round</code> so bauen, dass der Parameter <code>n</code> (Stellen) optional ist. In der Klausur werden <strong>zwei Lösungswege</strong> verlangt: (a) Überladung, (b) Defaultparameter.</p>\n<h3>Warum macht man das so?</h3>\n<ul>\n  <li><strong>Überladung</strong>: zwei Funktionsköpfe, gleiche Bedeutung, unterschiedliche Parameterliste.</li>\n  <li><strong>Defaultparameter</strong>: ein Funktionskopf, fehlender Parameter bekommt Standardwert.</li>\n  <li>Beides sind „C++-Wege“, um optionale Parameter sauber umzusetzen.</li>\n</ul>\n<p>Nutze die vorgegebene Formel: <code>floor(x*pow(10,n)+0.5)/pow(10,n)</code>.</p>\n",
+      "starterCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\n// In der Klausur sollst du BEIDE Varianten angeben.\n// Hier programmieren wir beide Varianten nebeneinander mit unterschiedlichen Namen,\n// damit es in EINER Datei testbar ist.\n\n// TODO START\n// Variante A: Überladung\n// Implementiere:\n//   double round_overload(double x);        // rundet auf 2 Stellen\n//   double round_overload(double x, int n); // rundet auf n Stellen\n//\n// Variante B: Defaultparameter\n// Implementiere:\n//   double round_default(double x, int n = 2);\n// TODO ENDE\n\nint main()\n{\n    cout << round_overload(1.23456) << \"\\n\";\n    cout << round_overload(1.23456, 3) << \"\\n\";\n\n    cout << round_default(9.87654) << \"\\n\";\n    cout << round_default(9.87654, 1) << \"\\n\";\n    return 0;\n}\n",
+      "hints": [
+        "Überladung: die 1-Parameter-Funktion ruft die 2-Parameter-Funktion mit n=2 auf.",
+        "Defaultparameter: double round_default(double x, int n=2)",
+        "Formel exakt übernehmen, <cmath> ist schon eingebunden."
+      ],
+      "solution": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\ndouble round_overload(double x, int n)\n{\n    double ergebnis = floor(x * pow(10, n) + 0.5) / pow(10, n);\n    return ergebnis;\n}\n\ndouble round_overload(double x)\n{\n    return round_overload(x, 2);\n}\n\ndouble round_default(double x, int n)\n{\n    double ergebnis = floor(x * pow(10, n) + 0.5) / pow(10, n);\n    return ergebnis;\n}\n\nint main()\n{\n    cout << round_overload(1.23456) << \"\\n\";\n    cout << round_overload(1.23456, 3) << \"\\n\";\n\n    cout << round_default(9.87654) << \"\\n\";\n    cout << round_default(9.87654, 1) << \"\\n\";\n    return 0;\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "1.23\n1.235\n9.88\n9.9\n"
+        }
+      ]
+    },
+    {
+      "id": "K1b",
+      "title": "Aufgabe 1.2 – Referenz & Zeiger: was passiert?",
+      "topic": "Von C nach C++",
+      "difficulty": "leicht",
+      "statement": "\n<h3>Was ist gefragt?</h3>\n<p>In der Klausur sollst du das <strong>Speicherbild</strong> für Referenz und Zeiger skizzieren. Online können wir keine echten Adressen fix testen – deshalb lösen wir die Aufgabe so, dass du die <strong>Wirkung</strong> siehst: Wertänderung über Referenz und Pointer-Arithmetik.</p>\n<h3>Warum macht man das so?</h3>\n<ul>\n  <li><code>double &amp;rd</code> ist nur ein Alias auf <code>d</code> → Änderung wirkt direkt auf <code>d</code>.</li>\n  <li><code>double *zd</code> speichert eine Adresse → <code>zd = zd - 2</code> verschiebt den Pointer um 2 <code>double</code>-Schritte.</li>\n</ul>\n",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    double d = 20.0;\n    double &rd = d;\n    double *zd = &d;\n\n    // TODO START\n    // Setze um:\n    // rd = d - rd/4;\n    // zd = zd - 2;\n    // Danach gib aus:\n    // 1) den neuen Wert von d\n    // 2) die Pointer-Differenz (zd - &d) als ganze Zahl\n    // TODO ENDE\n\n    return 0;\n}\n",
+      "hints": [
+        "Nach rd-Zeile ist d verändert (rd ist Alias).",
+        "Pointer-Differenz ist ein ptrdiff_t bzw. long long; casten ist ok.",
+        "Erwartung: d wird 15.0 und diff wird -2."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    double d = 20.0;\n    double &rd = d;\n    double *zd = &d;\n\n    rd = d - rd / 4;\n    zd = zd - 2;\n\n    cout << d << \"\\n\";\n    cout << (long long)(zd - &d) << \"\\n\";\n    return 0;\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "15\n-2\n"
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "title": "Aufgabe 2 – Klasse Uhrzeit + Operator+",
+      "topic": "Klassen und Objekte",
+      "difficulty": "schwer",
+      "statement": "\n<h3>Was ist gefragt?</h3>\n<p>Du sollst eine Klasse <code>Uhrzeit</code> bauen (h/m/s) mit:</p>\n<ul>\n  <li>private Attribute + <strong>inline</strong> Getter/Setter</li>\n  <li>Konstruktoren: (h,m,s), (sekunden seit Mitternacht), () → 0:0:0</li>\n  <li>Operator+: Uhrzeit+Uhrzeit, Uhrzeit+int, int+Uhrzeit</li>\n</ul>\n<h3>Warum macht man das so?</h3>\n<ul>\n  <li>Kapselung: keine direkten öffentlichen Attribute, Zugriff nur über Methoden.</li>\n  <li>Mehrere Konstruktoren: unterschiedliche Initialisierungswege.</li>\n  <li>Operatoren: natürliche Schreibweise (z.B. <code>z1 + 100</code>) wird möglich.</li>\n</ul>\n<p><strong>Wichtig:</strong> Bei Addition kann es Überträge geben (Sekunden→Minuten→Stunden). Das lösen wir am saubersten, indem wir intern mit „Gesamtsekunden“ rechnen und danach normalisieren.</p>\n",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Uhrzeit\n{\nprivate:\n    int stunde;\n    int minute;\n    int sekunde;\n\n    // Hilfsfunktion: normalisieren (aus Gesamtsekunden neue h/m/s)\n    void setFromTotalSeconds(int total)\n    {\n        if (total < 0) total = 0;\n        stunde = total / 3600;\n        total %= 3600;\n        minute = total / 60;\n        sekunde = total % 60;\n    }\n\n    int toTotalSeconds() const\n    {\n        return stunde * 3600 + minute * 60 + sekunde;\n    }\n\npublic:\n    // TODO START\n    // 1) Konstruktoren:\n    //    Uhrzeit() -> 0:0:0\n    //    Uhrzeit(int h, int m, int s)\n    //    Uhrzeit(int totalSeconds)\n    //\n    // 2) inline Getter/Setter:\n    //    getStunde/getMinute/getSekunde\n    //    setStunde/setMinute/setSekunde\n    //\n    // 3) Operator+:\n    //    Uhrzeit operator+(const Uhrzeit& other) const;\n    //    Uhrzeit operator+(int seconds) const;\n    //    friend Uhrzeit operator+(int seconds, const Uhrzeit& z);\n    // TODO ENDE\n};\n\nint main()\n{\n    Uhrzeit z1(12, 0, 0), z2(600), z3;\n\n    cout << \"z1: \" << z1.getStunde() << \":\" << z1.getMinute() << \":\" << z1.getSekunde() << \"\\n\";\n    cout << \"z2: \" << z2.getStunde() << \":\" << z2.getMinute() << \":\" << z2.getSekunde() << \"\\n\";\n    cout << \"z3: \" << z3.getStunde() << \":\" << z3.getMinute() << \":\" << z3.getSekunde() << \"\\n\";\n\n    z3 = z1 + z2;\n    cout << \"z1 + z2 : \" << z3.getStunde() << \":\" << z3.getMinute() << \":\" << z3.getSekunde() << \"\\n\";\n\n    z3 = z1 + 100;\n    cout << \"z1 + 100: \" << z3.getStunde() << \":\" << z3.getMinute() << \":\" << z3.getSekunde() << \"\\n\";\n\n    z3 = 665 + z1;\n    cout << \"665 + z1: \" << z3.getStunde() << \":\" << z3.getMinute() << \":\" << z3.getSekunde() << \"\\n\";\n\n    return 0;\n}\n",
+      "hints": [
+        "Für Konstruktoren: verwende setFromTotalSeconds(...) oder setze direkt stunde/minute/sekunde.",
+        "Operator+ am einfachsten über Gesamtsekunden: return Uhrzeit(toTotalSeconds()+...);",
+        "Die friend-Variante (int + Uhrzeit) muss außerhalb oder als friend implementiert werden."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass Uhrzeit\n{\nprivate:\n    int stunde;\n    int minute;\n    int sekunde;\n\n    void setFromTotalSeconds(int total)\n    {\n        if (total < 0) total = 0;\n        stunde = total / 3600;\n        total %= 3600;\n        minute = total / 60;\n        sekunde = total % 60;\n    }\n\n    int toTotalSeconds() const\n    {\n        return stunde * 3600 + minute * 60 + sekunde;\n    }\n\npublic:\n    Uhrzeit()\n    {\n        stunde = 0;\n        minute = 0;\n        sekunde = 0;\n    }\n\n    Uhrzeit(int h, int m, int s)\n    {\n        stunde = h;\n        minute = m;\n        sekunde = s;\n    }\n\n    Uhrzeit(int totalSeconds)\n    {\n        setFromTotalSeconds(totalSeconds);\n    }\n\n    int getStunde() const { return stunde; }\n    int getMinute() const { return minute; }\n    int getSekunde() const { return sekunde; }\n\n    void setStunde(int h) { stunde = h; }\n    void setMinute(int m) { minute = m; }\n    void setSekunde(int s) { sekunde = s; }\n\n    Uhrzeit operator+(const Uhrzeit& other) const\n    {\n        return Uhrzeit(this->toTotalSeconds() + other.toTotalSeconds());\n    }\n\n    Uhrzeit operator+(int seconds) const\n    {\n        return Uhrzeit(this->toTotalSeconds() + seconds);\n    }\n\n    friend Uhrzeit operator+(int seconds, const Uhrzeit& z)\n    {\n        return Uhrzeit(z.toTotalSeconds() + seconds);\n    }\n};\n\nint main()\n{\n    Uhrzeit z1(12, 0, 0), z2(600), z3;\n\n    cout << \"z1: \" << z1.getStunde() << \":\" << z1.getMinute() << \":\" << z1.getSekunde() << \"\\n\";\n    cout << \"z2: \" << z2.getStunde() << \":\" << z2.getMinute() << \":\" << z2.getSekunde() << \"\\n\";\n    cout << \"z3: \" << z3.getStunde() << \":\" << z3.getMinute() << \":\" << z3.getSekunde() << \"\\n\";\n\n    z3 = z1 + z2;\n    cout << \"z1 + z2 : \" << z3.getStunde() << \":\" << z3.getMinute() << \":\" << z3.getSekunde() << \"\\n\";\n\n    z3 = z1 + 100;\n    cout << \"z1 + 100: \" << z3.getStunde() << \":\" << z3.getMinute() << \":\" << z3.getSekunde() << \"\\n\";\n\n    z3 = 665 + z1;\n    cout << \"665 + z1: \" << z3.getStunde() << \":\" << z3.getMinute() << \":\" << z3.getSekunde() << \"\\n\";\n\n    return 0;\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "z1: 12:0:0\nz2: 0:10:0\nz3: 0:0:0\nz1 + z2 : 12:10:0\nz1 + 100: 12:1:40\n665 + z1: 12:11:5\n"
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "title": "Aufgabe 3 – Assoziation: Buch ↔ Student",
+      "topic": "Objektbeziehungen",
+      "difficulty": "mittel",
+      "statement": "\n<h3>Was ist gefragt?</h3>\n<p>Du sollst die Klasse <code>Buch</code> so definieren, dass sie eine Assoziation zu <code>Student</code> verwaltet: „Buch ist vorbestellt von Student“.</p>\n<h3>Warum macht man das so?</h3>\n<ul>\n  <li>Assoziation bedeutet: Objekte kennen sich, aber besitzen sich nicht zwingend.</li>\n  <li>In C++ modelliert man das sehr häufig über <strong>Pointer</strong> (oder Referenzen).</li>\n  <li>Wenn kein Student reserviert hat, steht der Pointer auf <code>nullptr</code>.</li>\n</ul>\n",
+      "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Student\n{\nprivate:\n    string name;\n\npublic:\n    Student(string n) : name(n) { }\n\n    string getName() const\n    {\n        return name;\n    }\n};\n\nclass Buch\n{\nprivate:\n    // TODO START\n    // 1) Pointer-Attribut auf Student (vorbestelltVon)\n    // 2) Methode: void vorbestellen(Student* s)\n    // 3) Methode: Student* getVorbestelltVon() const\n    // TODO ENDE\n};\n\nint main()\n{\n    Buch *ISBN001 = new Buch();\n    Student *Meier = new Student(\"Meier\");\n\n    // TODO START\n    // a) Halte fest, dass ISBN001 von Meier vorbestellt ist.\n    // b) Gib aus, von wem ISBN001 vorbestellt wurde (nur der Name).\n    // TODO ENDE\n\n    delete ISBN001;\n    delete Meier;\n    return 0;\n}\n",
+      "hints": [
+        "Im Buch speicherst du Student* (nullptr wenn keiner).",
+        "Ausgabe: wenn nullptr, dann z.B. 'niemand' – im Test reservieren wir aber immer.",
+        "Die main-Anweisungen sind genau das, was die Klausur in Teil 2 verlangt."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Student\n{\nprivate:\n    string name;\n\npublic:\n    Student(string n) : name(n) { }\n\n    string getName() const\n    {\n        return name;\n    }\n};\n\nclass Buch\n{\nprivate:\n    Student* vorbestelltVon;\n\npublic:\n    Buch() : vorbestelltVon(nullptr) { }\n\n    void vorbestellen(Student* s)\n    {\n        vorbestelltVon = s;\n    }\n\n    Student* getVorbestelltVon() const\n    {\n        return vorbestelltVon;\n    }\n};\n\nint main()\n{\n    Buch *ISBN001 = new Buch();\n    Student *Meier = new Student(\"Meier\");\n\n    ISBN001->vorbestellen(Meier);\n    cout << ISBN001->getVorbestelltVon()->getName() << \"\\n\";\n\n    delete ISBN001;\n    delete Meier;\n    return 0;\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "Meier\n"
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "title": "Aufgabe 4 – Vererbung & Polymorphismus: Mitarbeiter",
+      "topic": "Vererbung und Polymorphismus",
+      "difficulty": "schwer",
+      "statement": "\n<h3>Was ist gefragt?</h3>\n<p>Du hast eine abstrakte Basisklasse <code>Mitarbeiter</code> mit der rein virtuellen Methode <code>gehalt()</code>. Es gibt abgeleitete Klassen (Tarif/AT). Du sollst:</p>\n<ol>\n  <li>die Deklaration der rein virtuellen Methode angeben</li>\n  <li>die Klasse <code>Tarifangestellter</code> definieren</li>\n  <li>die Attribute von <code>Tarifangestellter</code> benennen</li>\n  <li>eine Funktion <code>Gehaltskosten()</code> schreiben, die ein Feld von <code>Mitarbeiter*</code> aufsummiert</li>\n</ol>\n<h3>Warum macht man das so?</h3>\n<ul>\n  <li>Polymorphie: du willst verschiedene Mitarbeitertypen in EINEM Feld halten → <code>Mitarbeiter*</code>.</li>\n  <li><code>virtual</code> sorgt dafür, dass <code>p->gehalt()</code> zur richtigen abgeleiteten Klasse springt.</li>\n  <li>Basisklasse braucht virtuellen Destruktor, wenn du über Base-Pointer löscht.</li>\n</ul>\n",
+      "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Mitarbeiter\n{\nprotected:\n    string name;\n    int personalNr;\n\npublic:\n    Mitarbeiter(string n, int pn) : name(n), personalNr(pn) { }\n\n    // TODO START\n    // 1) Deklariere eine rein virtuelle Methode gehalt() (const!)\n    // 2) Füge einen virtuellen Destruktor hinzu\n    // TODO ENDE\n};\n\nclass Tarifangestellter : public Mitarbeiter\n{\nprivate:\n    // TODO START\n    // Attribute laut Diagramm/Task:\n    // - Tarifklasse\n    // - Mindestlohn\n    // TODO ENDE\n\npublic:\n    // TODO START\n    // Konstruktor + Überschreibung gehalt()\n    // Formel aus Aufgabenblatt (Beispiel): gehalt = Mindestlohn * (1 + Tarifklasse/10)\n    // TODO ENDE\n};\n\n// TODO START\n// Funktion Gehaltskosten:\n// Parameter: Mitarbeiter* arr[], int n\n// Rückgabe: Summe aller arr[i]->gehalt()\n// TODO ENDE\n\nint main()\n{\n    Mitarbeiter* arr[2];\n    arr[0] = new Tarifangestellter(\"A\", 1, 5, 12.0);  // Tarifklasse 5, Mindestlohn 12\n    arr[1] = new Tarifangestellter(\"B\", 2, 1, 10.0);  // Tarifklasse 1, Mindestlohn 10\n\n    cout << Gehaltskosten(arr, 2) << \"\\n\";\n\n    delete arr[0];\n    delete arr[1];\n    return 0;\n}\n",
+      "hints": [
+        "Rein virtuell: virtual double gehalt() const = 0;",
+        "Virtueller Destruktor: virtual ~Mitarbeiter() = default;",
+        "Tarifangestellter::gehalt() rechnet mit double: mindestlohn*(1.0+tarifklasse/10.0)"
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Mitarbeiter\n{\nprotected:\n    string name;\n    int personalNr;\n\npublic:\n    Mitarbeiter(string n, int pn) : name(n), personalNr(pn) { }\n\n    virtual double gehalt() const = 0;\n    virtual ~Mitarbeiter() = default;\n};\n\nclass Tarifangestellter : public Mitarbeiter\n{\nprivate:\n    int tarifklasse;\n    double mindestlohn;\n\npublic:\n    Tarifangestellter(string n, int pn, int tk, double ml)\n        : Mitarbeiter(n, pn), tarifklasse(tk), mindestlohn(ml)\n    {\n    }\n\n    double gehalt() const override\n    {\n        return mindestlohn * (1.0 + tarifklasse / 10.0);\n    }\n};\n\ndouble Gehaltskosten(Mitarbeiter* arr[], int n)\n{\n    double sum = 0.0;\n    for (int i = 0; i < n; i++)\n    {\n        sum += arr[i]->gehalt();\n    }\n    return sum;\n}\n\nint main()\n{\n    Mitarbeiter* arr[2];\n    arr[0] = new Tarifangestellter(\"A\", 1, 5, 12.0);\n    arr[1] = new Tarifangestellter(\"B\", 2, 1, 10.0);\n\n    cout << Gehaltskosten(arr, 2) << \"\\n\";\n\n    delete arr[0];\n    delete arr[1];\n    return 0;\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "29\n"
+        }
+      ]
+    }
+  ]
+}

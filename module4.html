@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modul 4 – Polymorphismus</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header>
+  <h1>Modul 4: Polymorphismus</h1>
+  <p><a href="index.html">← zurück</a></p>
+</header>
+
+<main>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="card">
+        <div class="panel-title">
+          <strong>Aufgaben</strong>
+          <span class="badge">Modul 4</span>
+        </div>
+        <p class="subtle">Wählen Sie links eine Aufgabe. Rechts lösen Sie sie im Editor.</p>
+        <ul class="list" id="taskList"></ul>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">
+          <strong>Lektion</strong>
+          <span class="badge">Kurzinfo</span>
+        </div>
+        <label for="lessonSelect">Thema auswählen</label>
+        <select id="lessonSelect"></select>
+        <div id="lessonContent" style="margin-top:12px"></div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="card">
+        <div class="panel-title">
+          <div class="kv">
+            <span class="badge" id="taskDifficulty">…</span>
+            <span class="badge" id="taskTopic">…</span>
+          </div>
+          <span class="badge" id="runtimeInfo">Runtime: …</span>
+        </div>
+
+        <div id="taskHeader" style="margin-top:10px"></div>
+        <div id="taskStatement" style="margin-top:8px"></div>
+
+        <div class="row" style="margin-top:12px">
+          <div class="col" style="min-width:320px">
+            <label for="stdin">STDIN (optional)</label>
+            <textarea id="stdin" rows="4" placeholder=""></textarea>
+          </div>
+          <div class="col" style="min-width:320px">
+            <label>Aktionen</label>
+            <div class="kv">
+              <button id="runBtn">Run</button>
+              <button id="submitBtn" class="secondary">Submit (Tests)</button>
+              <button id="hintBtn" class="secondary">Hilfen</button>
+              <button id="solutionBtn" class="secondary">Lösung</button>
+              <span id="status" class="badge">bereit</span>
+            </div>
+            <p class="subtle" style="margin-top:10px">Run = einmal ausführen. Submit = definierte Tests (public).</p>
+          </div>
+        </div>
+
+        <div id="hintsBox" class="card" style="margin-top:12px; display:none">
+          <div class="panel-title">
+            <strong>Hilfen</strong>
+            <span class="badge">schrittweise</span>
+          </div>
+          <div id="hintsList"></div>
+        </div>
+
+        <div id="solutionBox" class="card" style="margin-top:12px; display:none">
+          <div class="panel-title">
+            <strong>Lösung</strong>
+            <span class="badge">Referenz</span>
+          </div>
+          <p class="subtle">Nutzen Sie „Lösung“ erst, wenn Sie die Hilfen ausprobiert haben.</p>
+          <pre id="solutionCode"></pre>
+          <div class="kv" style="margin-top:10px">
+            <button id="loadSolutionBtn" class="secondary">Lösung in Editor laden</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Editor</h2>
+        <div id="editor"></div>
+        <p class="subtle">Editor: Monaco (CDN). Ausführung: Piston Public API.</p>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">
+          <strong>Ausgabe</strong>
+          <span class="badge">stdout / stderr</span>
+        </div>
+        <pre id="output">(noch keine Ausgabe)</pre>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.50.0/min/vs/loader.js"></script>
+<script type="module" src="assets/app4.js"></script>
+</body>
+</html>

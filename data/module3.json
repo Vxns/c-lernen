@@ -1,0 +1,58 @@
+{
+  "id": "module3",
+  "title": "Klassen- und Objektbeziehungen",
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Vererbung",
+      "summary": "Vererbung beschreibt eine \"ist-ein\"-Beziehung zwischen Klassen.",
+      "points": [
+        "Basisklasse stellt gemeinsame Attribute/Methoden bereit.",
+        "Abgeleitete Klassen erweitern oder überschreiben Verhalten.",
+        "Ziel: Code-Wiederverwendung und klare Hierarchien."
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Assoziation & Komposition",
+      "summary": "Objekte können in Beziehung zueinander stehen.",
+      "points": [
+        "Assoziation: lockere Beziehung (z.B. Kunde hat Konten).",
+        "Komposition: starke Besitzbeziehung (Lebensdauer gekoppelt).",
+        "UML hilft, Beziehungen sichtbar zu machen."
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "HA3.1",
+      "title": "Vererbung: Konto → Sparbuch & Girokonto",
+      "topic": "Vererbung",
+      "difficulty": "mittel",
+      "statement": "Leite von CKonto die Klassen CSparbuch und CGirokonto ab. CSparbuch besitzt einen Zinssatz und verzinsen(). CGirokonto besitzt einen Kreditrahmen und erlaubt Überziehen.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass CKonto {\nprotected:\n    double stand;\npublic:\n    virtual void einzahlen(double b)\n{ stand += b; }\n    virtual bool auszahlen(double b)\n{\n        if(b <= stand)\n{ stand -= b; return true; }\n        return false;\n    }\n};\n\n// TODO START\n// TODO: CSparbuch, CGirokonto\n// TODO ENDE\n\nint main()\n{\n    // Testen\n    return 0;\n}",
+      "hints": [
+        "Verwenden Sie protected für geerbte Attribute.",
+        "CSparbuch: Konstruktor setzt Zinssatz auf 3.3%.",
+        "CGirokonto: auszahlen() überschreiben."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass CKonto {\nprotected:\n    double stand;\npublic:\n    CKonto(double s=0):stand(s)\n{}\n    virtual void einzahlen(double b)\n{ stand += b; }\n    virtual bool auszahlen(double b)\n{\n        if(b <= stand)\n{ stand -= b; return true; }\n        return false;\n    }\n};\n\nclass CSparbuch : public CKonto {\n    double zinssatz;\npublic:\n    CSparbuch(double s=0):CKonto(s),zinssatz(3.3)\n{}\n    void verzinsen()\n{ stand += stand * zinssatz / 100.0; }\n};\n\nclass CGirokonto : public CKonto {\n    double kredit;\npublic:\n    CGirokonto(double s=0,double k=0):CKonto(s),kredit(k)\n{}\n    bool auszahlen(double b) override {\n        if(stand + kredit >= b)\n{ stand -= b; return true; }\n        return false;\n    }\n};\n\nint main()\n{\n    CSparbuch s(100);\n    s.verzinsen();\n    cout << s.auszahlen(50) << endl;\n\n    CGirokonto g(0,200);\n    cout << g.auszahlen(150) << endl;\n}\n",
+      "tests": []
+    },
+    {
+      "id": "HA3.2",
+      "title": "Assoziation: Bankkunde und Konten",
+      "topic": "Assoziationen",
+      "difficulty": "mittel",
+      "statement": "Implementieren Sie CBankkunde mit Assoziation zu bis zu 5 CKonto-Objekten. Berechnen Sie Gesamtsaldo und geben Sie eine Kontoliste aus.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass CKonto {\nprotected:\n    double stand;\npublic:\n    CKonto(double s=0):stand(s)\n{}\n    double getStand() const { return stand; }\n};\n\nclass CBankkunde {\n// TODO START\n// TODO\n// TODO ENDE\n};\n\nint main()\n{\n    // Test\n    return 0;\n}",
+      "hints": [
+        "Speichern Sie Zeiger oder Referenzen auf CKonto.",
+        "Maximal 5 Konten verwalten.",
+        "Gesamtsaldo = Summe aller Kontostände."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass CKonto {\nprotected:\n    double stand;\npublic:\n    CKonto(double s=0):stand(s)\n{}\n    double getStand() const { return stand; }\n};\n\nclass CBankkunde {\n    CKonto* konten[5];\n    int anzahl;\npublic:\n    CBankkunde():anzahl(0)\n{}\n    void addKonto(CKonto& k)\n{\n        if(anzahl < 5) konten[anzahl++] = &k;\n    }\n    double gesamtSaldo() const {\n        double s=0;\n        for(int i=0;i<anzahl;i++) s += konten[i]->getStand();\n        return s;\n    }\n};\n\nint main()\n{\n    CKonto a(100), b(50);\n    CBankkunde k;\n    k.addKonto(a);\n    k.addKonto(b);\n    cout << k.gesamtSaldo() << endl;\n}\n",
+      "tests": []
+    }
+  ]
+}

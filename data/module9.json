@@ -1,0 +1,98 @@
+{
+  "id": "module9",
+  "title": "Klausurtraining – Selbst lösen",
+  "lessons": [
+    {
+      "id": "E1",
+      "title": "Prüfungsmodus",
+      "summary": "Bearbeite die Aufgaben ohne Lösung. Nutze nur die Hinweise, wenn du festhängst. Ziel: unter Zeitdruck sauber strukturieren.",
+      "points": [
+        "Empfehlung: 60 Minuten Timer am Handy.",
+        "Arbeite von einfach nach schwer (1 → 4).",
+        "Nach Submit: erst Format prüfen, dann Logik."
+      ],
+      "miniCheck": [
+        "Kann ich die Lösung begründen?",
+        "Sind Konstruktoren/virtual/Destruktoren korrekt?"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "E1a",
+      "title": "Aufgabe 1.1 – round",
+      "topic": "Von C nach C++",
+      "difficulty": "mittel",
+      "statement": "<p>Implementiere die Rundungsfunktion wie in der Musterklausur (Überladung ODER Defaultparameter). Schreibe hier eine der beiden Varianten vollständig.</p>",
+      "starterCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\n\n// TODO START\n// Implementiere round(...) so, dass ohne n auf 2 Stellen gerundet wird.\n// TODO ENDE\n\nint main()\n{\n    cout << round(1.23456) << \"\\n\";\n    cout << round(1.23456, 3) << \"\\n\";\n    return 0;\n}\n",
+      "hints": [
+        "Wähle: Überladung ODER Defaultparameter.",
+        "Formel: floor(x*pow(10,n)+0.5)/pow(10,n)"
+      ],
+      "solution": "",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "1.23\n1.235\n"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Aufgabe 2 – Uhrzeit",
+      "topic": "Klassen und Objekte",
+      "difficulty": "schwer",
+      "statement": "<p>Implementiere die Klasse Uhrzeit wie in der Musterklausur inkl. Operator+ (Uhrzeit+Uhrzeit, Uhrzeit+int, int+Uhrzeit).</p>",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Uhrzeit\n{\nprivate:\n    // TODO START\n    // Attribute + Hilfsfunktionen (optional)\n    // TODO ENDE\n\npublic:\n    // TODO START\n    // Konstruktoren + inline Getter/Setter + Operator+\n    // TODO ENDE\n};\n\nint main()\n{\n    Uhrzeit z1(12, 0, 0), z2(600), z3;\n    z3 = z1 + z2;\n    cout << z3.getStunde() << \":\" << z3.getMinute() << \":\" << z3.getSekunde() << \"\\n\";\n    return 0;\n}\n",
+      "hints": [
+        "Rechne intern in Gesamtsekunden, dann normalisieren.",
+        "Für int+Uhrzeit brauchst du friend oder freie Funktion."
+      ],
+      "solution": "",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "12:10:0\n"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Aufgabe 3 – Buch/Student",
+      "topic": "Objektbeziehungen",
+      "difficulty": "mittel",
+      "statement": "<p>Modelliere die Assoziation: Student reserviert Buch / Buch ist vorbestellt von Student.</p>",
+      "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Student\n{\nprivate:\n    string name;\n\npublic:\n    Student(string n) : name(n) { }\n    string getName() const { return name; }\n};\n\nclass Buch\n{\nprivate:\n    // TODO START\n    // Pointer auf Student + Methoden zur Verwaltung\n    // TODO ENDE\n};\n\nint main()\n{\n    Buch *ISBN001 = new Buch();\n    Student *Meier = new Student(\"Meier\");\n\n    // TODO START\n    // ISBN001 ist von Meier vorbestellt, dann Name ausgeben\n    // TODO ENDE\n\n    delete ISBN001;\n    delete Meier;\n    return 0;\n}\n",
+      "hints": [
+        "Assoziation: Student* im Buch speichern (nullptr wenn keiner)."
+      ],
+      "solution": "",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "Meier\n"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Aufgabe 4 – Mitarbeiter/Polymorphie",
+      "topic": "Vererbung und Polymorphismus",
+      "difficulty": "schwer",
+      "statement": "<p>Implementiere Mitarbeiter als abstrakte Klasse, implementiere Tarifangestellter und eine Summenfunktion Gehaltskosten für ein Feld von Mitarbeiter*.</p>",
+      "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Mitarbeiter\n{\nprotected:\n    string name;\n    int personalNr;\n\npublic:\n    Mitarbeiter(string n, int pn) : name(n), personalNr(pn) { }\n\n    // TODO START\n    // rein virtuelle Methode gehalt() + virtueller Destruktor\n    // TODO ENDE\n};\n\nclass Tarifangestellter : public Mitarbeiter\n{\nprivate:\n    // TODO START\n    // Tarifklasse + Mindestlohn\n    // TODO ENDE\n\npublic:\n    // TODO START\n    // Konstruktor + gehalt()\n    // TODO ENDE\n};\n\n// TODO START\n// Gehaltskosten(Mitarbeiter* arr[], int n)\n// TODO ENDE\n\nint main()\n{\n    Mitarbeiter* arr[1];\n    arr[0] = new Tarifangestellter(\"A\", 1, 5, 12.0);\n    cout << Gehaltskosten(arr, 1) << \"\\n\";\n    delete arr[0];\n    return 0;\n}\n",
+      "hints": [
+        "gehalt: virtual double gehalt() const = 0;",
+        "virtueller Destruktor nötig, weil delete über Base-Pointer",
+        "Summe über arr[i]->gehalt()"
+      ],
+      "solution": "",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "18\n"
+        }
+      ]
+    }
+  ]
+}

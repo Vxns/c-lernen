@@ -1,0 +1,396 @@
+{
+  "id": "module6",
+  "title": "Übungsaufgaben",
+  "tasks": [
+    {
+      "id": "TR1",
+      "title": "new/delete – Array erweitern",
+      "topic": "Speicherverwaltung",
+      "difficulty": "leicht",
+      "statement": "Der Code liest n ein. Erweitere den Code so, dass ein dynamisches int-Array angelegt wird, mit i*i gefüllt wird und alle Werte ausgibt. Danach Speicher freigeben.",
+      "starterCode": "#include <iostream>\nusing namespace std;\nint main()\n{ int n; cin>>n; // TODO\n return 0;}\n",
+      "hints": [
+        "Nutze: int* a = new int[n];",
+        "Fülle in for-Schleife a[i]=i*i und gib aus.",
+        "Am Ende: delete[] a;"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main()\n{\nint n;\ncin>>n;\nint* a=new int[n];\nfor(int i=0;\ni<n;\ni++){\na[i]=i*i;\ncout<<a[i]<<\" \";\n\n}\ndelete[] a;\n\n}\n",
+      "tests": [
+        {
+          "stdin": "5",
+          "expectedStdout": "0 1 4 9 16 "
+        }
+      ]
+    },
+    {
+      "id": "TR2",
+      "title": "Klasse Punkt – Ausgabe ergänzen",
+      "topic": "Klassen",
+      "difficulty": "leicht",
+      "statement": "Du hast eine Klasse Punkt. Ergänze den Code so, dass der Konstruktor x,y setzt und eine Methode out() den Punkt als \"x,y\" ausgibt. In main soll p.out() aufgerufen werden.",
+      "starterCode": "#include <iostream>\nusing namespace std;\nclass Punkt{ // TODO };\nint main()\n{ Punkt p(1,2); /* TODO */ }\n",
+      "hints": [
+        "Attribute privat halten",
+        "Konstruktor: Punkt(double a,double b):x(a),y(b){}",
+        "out(): cout<<x<<\",\"<<y;"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\nclass Punkt{double x,y;public:Punkt(double a,double b):x(a),y(b){}void out(){cout<<x<<\",\"<<y;} };\nint main()\n{Punkt p(1,2);p.out();}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "1,2"
+        }
+      ]
+    },
+    {
+      "id": "TR3",
+      "title": "Vererbung – virtuelle Methode hinzufügen",
+      "topic": "Vererbung",
+      "difficulty": "mittel",
+      "statement": "Erweitere den Code: Basisklasse Tier soll eine virtuelle Methode laut() haben. Leite Hund ab und überschreibe laut() so, dass \"Wuff\" ausgegeben wird. In main wird über Tier* aufgerufen.",
+      "starterCode": "#include <iostream>\nusing namespace std;\nclass Tier{ // TODO };\nclass Hund: public Tier{ // TODO };\nint main()\n{ Tier* t=new Hund(); t->laut(); delete t;}\n",
+      "hints": [
+        "Tier::laut() virtual",
+        "Hund::laut() override",
+        "Virtueller Destruktor in Tier für delete"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass Tier{\npublic:virtual void laut(){\ncout<<\"Tier\";\n\n}\nvirtual ~Tier()=default;\n\n}\n;\nclass Hund:public Tier{\npublic:void laut() override{\ncout<<\"Wuff\";\n\n}\n\n}\n;\nint main()\n{\nTier* t=new Hund();\nt->laut();\ndelete t;\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "Wuff"
+        }
+      ]
+    },
+    {
+      "id": "TR4",
+      "title": "Operator+ – Klasse Zahl erweitern",
+      "topic": "Operatoren",
+      "difficulty": "mittel",
+      "statement": "Erweitere den Code: Implementiere operator+ für Zahl, sodass (a+b) korrekt addiert. Ergänze außerdem die Ausgabe über operator<< oder eine Ausgabe-Methode, damit cout<<(a+b) funktioniert.",
+      "starterCode": "#include <iostream>\nusing namespace std;\nclass Zahl{int v;public:Zahl(int x):v(x){} // TODO };\nint main()\n{Zahl a(2),b(3); cout<<(a+b);}\n",
+      "hints": [
+        "operator+ gibt neues Zahl-Objekt zurück",
+        "Für cout: friend operator<<",
+        "operator+ als const-Member implementieren"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass Zahl{\nint v;\npublic:Zahl(int x):v(x){\n\n}\nZahl operator+(const Zahl&o)const{\nreturn Zahl(v+o.v);\n\n}\nfriend ostream& operator<<(ostream&os,const Zahl&z){\nreturn os<<z.v;\n\n}\n\n}\n;\nint main()\n{\nZahl a(2),b(3);\ncout<<(a+b);\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "5"
+        }
+      ]
+    },
+    {
+      "id": "TR5",
+      "title": "Template max2 – Funktion ergänzen",
+      "topic": "Templates",
+      "difficulty": "leicht",
+      "statement": "Erweitere den Code: Schreibe ein Funktionstemplate max2(T a, T b), das das größere Element zurückgibt. In main wird max2(3,7) ausgegeben.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n// TODO template\nint main()\n{cout<<max2(3,7);}\n",
+      "hints": [
+        "template<typename T>",
+        "return a>b ? a : b;",
+        "Funktion vor main definieren"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\ntemplate<typename T>T max2(T a,T b){\nreturn a>b?a:b;\n\n}\nint main()\n{\ncout<<max2(3,7);\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "7"
+        }
+      ]
+    },
+    {
+      "id": "TR6",
+      "title": "STL vector – Summe ergänzen",
+      "topic": "STL",
+      "difficulty": "leicht",
+      "statement": "Erweitere den Code: Der vector enthält {1,2,3}. Ergänze den Code so, dass die Summe berechnet und ausgegeben wird.",
+      "starterCode": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main()\n{vector<int> v={1,2,3}; // TODO }\n",
+      "hints": [
+        "int s=0; for(int x:v) s+=x;",
+        "Dann cout<<s;",
+        "Kein zusätzlicher Text"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main()\n{vector<int> v={1,2,3};int s=0;for(int x:v)s+=x;cout<<s;}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "6"
+        }
+      ]
+    },
+    {
+      "id": "TR1b",
+      "title": "new/delete – 2D-Matrix erweitern",
+      "topic": "Speicherverwaltung",
+      "difficulty": "mittel",
+      "statement": "Der Code liest n und m ein. Erweitere den Code so, dass eine dynamische n×m-Matrix angelegt wird. Setze jedes Element auf i+j und gib am Ende die Summe aller Elemente aus. Speicher korrekt freigeben.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nint main()\n{\nint n,m;\ncin>>n>>m;\n// TODO\n}\n",
+      "hints": [
+        "Variante 1: int** mit new in Schleife",
+        "Variante 2: int* mit n*m (Index i*m+j)",
+        "Vergiss delete[] nicht (bei int**: erst Zeilen, dann Zeigerarray)."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main()\n{\nint n,m;\ncin>>n>>m;\nint** a=new int*[n];\nint s=0;\nfor(int i=0;\ni<n;\ni++){\na[i]=new int[m];\nfor(int j=0;\nj<m;\nj++){\na[i][j]=i+j;\ns+=a[i][j];\n\n}\n\n}\ncout<<s;\nfor(int i=0;\ni<n;\ni++)delete[] a[i];\ndelete[] a;\n\n}\n",
+      "tests": [
+        {
+          "stdin": "2 3",
+          "expectedStdout": "9"
+        }
+      ]
+    },
+    {
+      "id": "TR1c",
+      "title": "RAII – new/delete ersetzen",
+      "topic": "Speicherverwaltung",
+      "difficulty": "schwer",
+      "statement": "Der Code soll ein Zahlenfeld verwalten. Erweitere/ändere den Code so, dass du statt new/delete einen std::vector benutzt. Berechne die Summe und gib sie aus. (Kein delete mehr.)",
+      "starterCode": "#include <vector>\n#include <iostream>\nusing namespace std;\nint main()\n{// TODO}\n",
+      "hints": [
+        "vector<int> v; oder Initializer: vector<int> v={...};",
+        "Summe per range-based for",
+        "RAII: automatische Speicherverwaltung."
+      ],
+      "solution": "#include <vector>\n#include <iostream>\nusing namespace std;\nint main()\n{vector<int> v={1,2,3};int s=0;for(int x:v)s+=x;cout<<s;}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "6"
+        }
+      ]
+    },
+    {
+      "id": "TR2b",
+      "title": "Rechteck – Methoden hinzufügen",
+      "topic": "Klassen",
+      "difficulty": "mittel",
+      "statement": "Erweitere den Code: Füge der Klasse Rechteck eine set(a,b)-Methode hinzu und eine flaeche()-Methode. In main soll nach set(3,4) die Fläche ausgegeben werden.",
+      "starterCode": "#include <iostream>\nusing namespace std;\nclass Rechteck{ // TODO };\nint main()\n{Rechteck r; r.set(3,4); cout<<r.flaeche();}\n",
+      "hints": [
+        "Attribute privat: a,b",
+        "set speichert Werte",
+        "flaeche gibt a*b zurück"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass Rechteck{\ndouble a,b;\npublic:void set(double x,double y){\na=x;\nb=y;\n\n}\ndouble flaeche(){\nreturn a*b;\n\n}\n\n}\n;\nint main()\n{\nRechteck r;\nr.set(3,4);\ncout<<r.flaeche();\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "12"
+        }
+      ]
+    },
+    {
+      "id": "TR2c",
+      "title": "const – Code reparieren",
+      "topic": "Klassen",
+      "difficulty": "schwer",
+      "statement": "Der Code kompiliert so nicht. Erweitere/ändere die Klasse so, dass der Aufruf a.get() auf einem const-Objekt funktioniert. (Hinweis: const-Korrektheit.)",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass A{\nint x;\npublic:A(int v):x(v){\n\n}\n int get(){\nreturn x;\n\n}\n\n}\n;\nint main()\n{\nconst A a(5);\n cout<<a.get();\n\n}\n",
+      "hints": [
+        "Methode als const markieren: int get() const",
+        "Keine Member verändern in get()",
+        "Danach kompiliert main ohne Änderungen."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass A{\nint x;\npublic:A(int v):x(v){\n\n}\n int get() const {\nreturn x;\n\n}\n\n}\n;\nint main()\n{\nconst A a(5);\n cout<<a.get();\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "5"
+        }
+      ]
+    },
+    {
+      "id": "TR3b",
+      "title": "override – Signatur korrekt überschreiben",
+      "topic": "Vererbung",
+      "difficulty": "mittel",
+      "statement": "Im Code ist eine virtuelle Funktion f() in B. Ergänze den Code so, dass D f() korrekt überschreibt (mit override) und bei Aufruf über B* \"D\" ausgegeben wird.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass B{\npublic:virtual void f(){\ncout<<\"B\";\n\n}\n\n}\n;\nclass D:public B{\n // TODO\n}\n;\nint main()\n{\nB* p=new D();\np->f();\ndelete p;\n\n}\n",
+      "hints": [
+        "Signatur exakt gleich wie in B",
+        "override an die Methode",
+        "Virtueller Destruktor in B, weil delete über Base"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass B{\npublic:virtual void f(){\ncout<<\"B\";\n\n}\nvirtual ~B()=default;\n\n}\n;\nclass D:public B{\npublic:void f() override{\ncout<<\"D\";\n\n}\n\n}\n;\nint main()\n{\nB* p=new D();\np->f();\ndelete p;\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "D"
+        }
+      ]
+    },
+    {
+      "id": "TR3c",
+      "title": "Abstrakte Klasse – Shapes erweitern",
+      "topic": "Vererbung",
+      "difficulty": "schwer",
+      "statement": "Erweitere den Code: Mache Shape abstrakt mit area() = 0. Implementiere Sq (Quadrat) und Rec (Rechteck). In main erzeuge beide per new, summiere die Flächen und gib die Summe aus.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass Shape{\n // TODO\n}\n;\nint main()\n{\n// TODO\n}\n",
+      "hints": [
+        "Shape: virtual double area()=0; virtual ~Shape()=default;",
+        "Sq: area=a*a; Rec: area=a*b",
+        "delete nicht vergessen"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass Shape{\npublic:virtual double area()=0;\nvirtual ~Shape()=default;\n\n}\n;\nclass Sq:public Shape{\ndouble a;\npublic:Sq(double x):a(x){\n\n}\ndouble area(){\nreturn a*a;\n\n}\n\n}\n;\nclass Rec:public Shape{\ndouble a,b;\npublic:Rec(double x,double y):a(x),b(y){\n\n}\ndouble area(){\nreturn a*b;\n\n}\n\n}\n;\nint main()\n{\nShape* s1=new Sq(3);\nShape* s2=new Rec(2,5);\ncout<<s1->area()+s2->area();\ndelete s1;\ndelete s2;\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "19"
+        }
+      ]
+    },
+    {
+      "id": "TR4b",
+      "title": "operator< – Punkte vergleichen",
+      "topic": "Operatoren",
+      "difficulty": "mittel",
+      "statement": "Erweitere den Code: Implementiere operator< für Punkt. Vergleiche über den Abstand zum Ursprung. In main wird (a<b) ausgegeben (0 oder 1).",
+      "starterCode": "#include <iostream>\n#include <cmath>\nusing namespace std;\nclass Punkt{double x,y;public:Punkt(double a,double b):x(a),y(b){} // TODO };int main()\n{Punkt a(3,4),b(1,1); cout<<(a<b);}\n",
+      "hints": [
+        "Abstand: sqrt(x*x+y*y)",
+        "operator< muss const sein",
+        "bool zurückgeben"
+      ],
+      "solution": "#include <iostream>\n#include <cmath>\nusing namespace std;\nclass Punkt{double x,y;public:Punkt(double a,double b):x(a),y(b){}bool operator<(const Punkt&o)const{return sqrt(x*x+y*y)<sqrt(o.x*o.x+o.y*o.y);} };int main()\n{Punkt a(3,4),b(1,1); cout<<(a<b);}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "0"
+        }
+      ]
+    },
+    {
+      "id": "TR4c",
+      "title": "operator<< – Vektor3D ausgeben",
+      "topic": "Operatoren",
+      "difficulty": "schwer",
+      "statement": "Erweitere den Code: Überlade operator<< für V, sodass cout<<v den Vektor als (x,y,z) ausgibt.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nclass V{\ndouble x,y,z;\npublic:V(double a,double b,double c):x(a),y(b),z(c){\n\n}\n // TODO\n}\n;\nint main()\n{\nV v(1,2,3);\n cout<<v;\n\n}\n",
+      "hints": [
+        "friend ostream& operator<<(ostream&, const V&)",
+        "Format exakt: (1,2,3)",
+        "Keine zusätzlichen Leerzeichen"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass V{\ndouble x,y,z;\npublic:V(double a,double b,double c):x(a),y(b),z(c){\n\n}\nfriend ostream& operator<<(ostream&os,const V&v){\nreturn os<<\"(\"<<v.x<<\",\"<<v.y<<\",\"<<v.z<<\")\";\n\n}\n\n}\n;\nint main()\n{\nV v(1,2,3);\n cout<<v;\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "(1,2,3)"
+        }
+      ]
+    },
+    {
+      "id": "TR5b",
+      "title": "Template min2 – Funktion ergänzen",
+      "topic": "Templates",
+      "difficulty": "mittel",
+      "statement": "Erweitere den Code: Schreibe ein Funktionstemplate min2(T a, T b), das das kleinere Element zurückgibt. In main wird min2(4,2) ausgegeben.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n// TODO\nint main()\n{cout<<min2(4,2);}\n",
+      "hints": [
+        "template<typename T>",
+        "return a<b ? a : b;",
+        "Funktion vor main definieren"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\ntemplate<typename T>T min2(T a,T b){\nreturn a<b?a:b;\n\n}\nint main()\n{\ncout<<min2(4,2);\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "2"
+        }
+      ]
+    },
+    {
+      "id": "TR5c",
+      "title": "Template + eigene Klasse – max2 nutzen",
+      "topic": "Templates",
+      "difficulty": "schwer",
+      "statement": "Erweitere den Code: Ergänze ein Template max2, das mit der eigenen Klasse A funktioniert. A hat operator<. Sorge dafür, dass am Ende \"7\" ausgegeben wird.",
+      "starterCode": "#include <iostream>\nusing namespace std;\nclass A{int x;public:A(int v):x(v){}bool operator<(const A&o)const{return x<o.x;} }; // TODO max2\nint main()\n{A a(3),b(7); cout<<max2(a,b);}\n",
+      "hints": [
+        "max2 kann über operator< entscheiden",
+        "Für cout brauchst du operator<< für A",
+        "Achte auf Rückgabe per Wert"
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nclass A{\nint x;\npublic:A(int v):x(v){\n\n}\nbool operator<(const A&o)const{\nreturn x<o.x;\n\n}\nfriend ostream& operator<<(ostream&os,const A&a){\nreturn os<<a.x;\n\n}\n\n}\n;\ntemplate<typename T>T max2(T a,T b){\nreturn b<a?b:a;\n\n}\nint main()\n{\nA a(3),b(7);\n cout<<max2(a,b);\n\n}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "7"
+        }
+      ]
+    },
+    {
+      "id": "TR6b",
+      "title": "STL sort – absteigend sortieren",
+      "topic": "STL",
+      "difficulty": "mittel",
+      "statement": "Erweitere den Code: Sortiere v={3,1,2} absteigend und gib danach alle Zahlen ohne Leerzeichen aus (321).",
+      "starterCode": "#include <vector>\n#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main()\n{vector<int> v={3,1,2}; // TODO }\n",
+      "hints": [
+        "sort(v.begin(), v.end(), greater<int>());",
+        "for(int x:v) cout<<x;",
+        "Header: <algorithm> (ist bereits da)"
+      ],
+      "solution": "#include <vector>\n#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main()\n{vector<int> v={3,1,2};sort(v.begin(),v.end(),greater<int>());for(int x:v)cout<<x;}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "321"
+        }
+      ]
+    },
+    {
+      "id": "TR6c",
+      "title": "STL find_if – erstes gerades Element",
+      "topic": "STL",
+      "difficulty": "schwer",
+      "statement": "Erweitere den Code: Nutze find_if mit einer Lambda, um das erste gerade Element in v={1,3,4,6} zu finden. Gib dieses Element aus (4).",
+      "starterCode": "#include <vector>\n#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main()\n{vector<int> v={1,3,4,6}; // TODO }\n",
+      "hints": [
+        "auto it = find_if(...)",
+        "Lambda: [](int x){ return x%2==0; }",
+        "Wenn gefunden: cout<<*it;"
+      ],
+      "solution": "#include <vector>\n#include <algorithm>\n#include <iostream>\nusing namespace std;\nint main()\n{vector<int> v={1,3,4,6};auto it=find_if(v.begin(),v.end(),[](int x){return x%2==0;});if(it!=v.end())cout<<*it;}\n",
+      "tests": [
+        {
+          "stdin": "",
+          "expectedStdout": "4"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "P1",
+      "title": "So nutzt du das Übungsmodul",
+      "summary": "Kurze Aufgaben, schnelle Wiederholung. Nutze zuerst Hilfen, erst dann Lösung.",
+      "points": [
+        "Run: Code einmal ausführen (ggf. mit STDIN).",
+        "Submit: führt die public Tests aus (Output muss exakt passen).",
+        "Tipp: Fang mit „leicht“ an, steigere dann auf „mittel“/„schwer“."
+      ],
+      "miniCheck": [
+        "Warum muss Output bei Submit exakt stimmen?",
+        "Warum sind kleine Aufgaben gut zum Lernen?"
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Bewertungskriterium bei Submit",
+      "summary": "Die Tests vergleichen normalisierten stdout (Zeilenenden/Trailing Spaces).",
+      "points": [
+        "Achte auf Format (Leerzeichen, Zeilenumbrüche).",
+        "Wenn dein Code logisch stimmt, aber Test failt: meistens Formatproblem.",
+        "Nutze setprecision/fixed bei Fließkomma-Aufgaben."
+      ],
+      "miniCheck": [
+        "Wie erkennt man schnell ein Formatproblem?",
+        "Wann braucht man fixed/setprecision?"
+      ]
+    }
+  ]
+}
